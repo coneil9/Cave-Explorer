@@ -6,4 +6,10 @@ public class Sample {
     public Sample() {
         other = 4;
     }
+
+
+public void Hello() {
+    System.out.println("Hi");
+}
+
 }
