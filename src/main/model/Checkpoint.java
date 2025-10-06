@@ -10,7 +10,9 @@ public final class Checkpoint {
     private final long createdAtTick;
 
 
-    // REQUIRES String-length name > 0 
+    // REQUIRES: String-length name > 0 
+    // MODIFIES: this
+    // EFFECTS: Assigns a name and creates a new checkpoint at the given name. 
     public Checkpoint (String name, Point position, long createdAtTick) {
         this.name = name;
         this.position = new Point(position);
