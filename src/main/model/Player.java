@@ -21,14 +21,30 @@ public class Player {
     // EFFECTS: attempts to move tile in direction d. If Cave.isPassable(target) is true,
     //          updates position and returns true; otherwise returns false and does not move.
     public boolean move(Direction d, Cave cave){
-        return false; // STUB
+        Point p = new Point(pos);
+        switch (d) {
+            case NORTH -> p.translate(0, -1);
+            case SOUTH -> p.translate(0, 1);
+            case EAST -> p.translate(1, 0);
+            case WEST -> p.translate(-1, 0);
+        }
+        if (cave.isPassable(p)) {
+            pos = p; 
+            return true;
+        }
+        return false;
     }
 
     // REQUIRES: amount >= 0
     // MODIFIES: this
     // EFFECTS: if inv.useFuel(amount) then lantern.relight(amount) and returns true; else returns false.
     public boolean refuelLantern(int amount) {
-        return false; // STUB
+        if (amount < 0)
+            return false;
+        if (inv.useFuel(amount)) {
+            lantern.relight(amount);
+            return true;
+        }
     } 
 
 

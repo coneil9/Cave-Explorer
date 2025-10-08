@@ -1,22 +1,31 @@
 package model;
 
 import org.junit.jupiter.api.Test;
-
-import static org.junit.Assert.assertEquals;
-
 import java.awt.Point;
-import org.junit.jupiter.api.Assertions;
+import java.util.List;
+import static org.junit.jupiter.api.Assertions.*;
 
 class CaveCheckpointTest {
+    private TileKind F() { return TileKind.FLOOR; }
+    private TileKind W() { return TileKind.WALL; }
+
     @Test
-    void testConstructor(){
-        Point p = new Point(2,3);
-        Checkpoint c = new Checkpoint("Base", p, 5L);
+    void addCheckpointRequiresDiscoveredUniqueName() {
+        TileKind[][] tiles = {
+            {W(),W(),W()},
+            {W(),F(),W()},
+            {W(),W(),W()}
+        };
+        Inventory inv = new Inventory();
+        LightSource lantern = new LightSource(true, null, 80, 50, 0, true);
+        Player player = new Player(new Point(1,1), lantern, inv);
+        Cave cave = new Cave(tiles, player);
 
-        assertEquals("Base", c.getName());
-        assertEquals(2, c.getPosition().x);
-        assertEquals(3, c.getPosition().y);
-        assertEquals(5L, c.getCreatedAtTick());
-
+        assertTrue(cave.addCheckpoint("Base"));
+        assertFalse(cave.addCheckpoint("Base")); // duplicate (case-insensitive)
+        assertTrue(cave.addCheckpoint("Alpha"));
+        List<Checkpoint> list = cave.listCheckpoints();
+        assertEquals(2, list.size());
+        assertEquals("Base", list.get(0).getName());
     }
 }

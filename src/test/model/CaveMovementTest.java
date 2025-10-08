@@ -1,5 +1,28 @@
 package model;
 
-public class CaveMovementTest {
-    
+import org.junit.jupiter.api.Test;
+import java.awt.Point;
+import static org.junit.jupiter.api.Assertions.*;
+
+class CaveMovementTest {
+    private TileKind F() { return TileKind.FLOOR; }
+    private TileKind W() { return TileKind.WALL; }
+
+    @Test
+    void testMoveAndDiscover() {
+        TileKind[][] tiles = {
+            {W(),W(),W()},
+            {W(),F(),F()},
+            {W(),W(),W()}
+        };
+        Inventory inv = new Inventory();
+        LightSource lantern = new LightSource(true, null, 80, 30, 0, true);
+        Player player = new Player(new Point(1,1), lantern, inv);
+        Cave cave = new Cave(tiles, player);
+
+        assertTrue(cave.movePlayer(Direction.EAST));      // move to (2,1)
+        assertEquals(2, cave.getDiscovered().size());  // (1,1) and (2,1)
+        assertFalse(cave.movePlayer(Direction.SOUTH));     // wall
+        assertEquals(2, cave.getDiscovered().size());
+    }
 }
