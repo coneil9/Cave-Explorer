@@ -23,10 +23,10 @@ public class Player {
     public boolean move(Direction d, Cave cave){
         Point p = new Point(pos);
         switch (d) {
-            case NORTH -> p.translate(0, -1);
-            case SOUTH -> p.translate(0, 1);
-            case EAST -> p.translate(1, 0);
-            case WEST -> p.translate(-1, 0);
+            case NORTH: p.translate(0, -1);
+            case SOUTH: p.translate(0, 1);
+            case EAST: p.translate(1, 0);
+            case WEST: p.translate(-1, 0);
         }
         if (cave.isPassable(p)) {
             pos = p; 
@@ -45,9 +45,19 @@ public class Player {
             lantern.relight(amount);
             return true;
         }
+        return false;
     } 
 
+public Point getPos() {
+    return new Point(pos);
+}
 
+public Inventory getInventory() {
+    return inv;
+}
 
+public LightSource getLantern() {
+    return lantern;
+}
 }
 

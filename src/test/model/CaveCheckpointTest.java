@@ -10,7 +10,7 @@ class CaveCheckpointTest {
     private TileKind W() { return TileKind.WALL; }
 
     @Test
-    void addCheckpointRequiresDiscoveredUniqueName() {
+    void testAddCheckpoint() {
         TileKind[][] tiles = {
             {W(),W(),W()},
             {W(),F(),W()},

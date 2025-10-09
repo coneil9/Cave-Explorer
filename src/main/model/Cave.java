@@ -15,102 +15,94 @@ public final class Cave {
     private final List<Checkpoint> checkpoints = new ArrayList<>();
     private final Set<Point> discovered = new HashSet<>();
     private long time = 0L;
-
-
-// REQUIRES: rectangular tiles and non-null; play != null
-// EFFECTS: constructs a cave, marks the player's start tile as discovered
-public Cave(TileKind[][] tiles, Player player) {
-    this.height = tiles.length;
-    this.width = tiles[0].length;
-    this.tiles = tiles;
-    this.player = player;
-    discovered.add(player.getPos());
-}
-
-// EFFECTS: returns true iff p in bounds and tiles[p] == FLOOR. //
-public boolean isPassable(Point p) {
-    if (p.x < 0 || p.y < 0 || p.x >= width || p.y >= height) 
-        return false;
-    return tiles[p.y][p.x] == TileKind.FLOOR;
-}
-
-
-// MODIFIES: this
-// EFFECTS: moves the player one tile if passable; marks discovered; returns true iff moved.
-public boolean movePlayer(Direction d) {
-    boolean moved = player.move(d, this);
-    if (moved) discovered.add(player.getPos());
-    return moved;
-}
-
-// MODIFIES: this
-// EFFECTS: if 'where' is passable and inventory has a torch, consumes one torch and adds a torch at 'where';
-//          returns true if torch was placed
-public boolean placeTorch(Point where) {
-    if (!isPassable(where)) return false;
-    if (!player.getInventory().useTorch()) return false;
-    LightSource t = new LightSource(false, where, 60, 60, 1, true);
-    torches.add(t);
-    return true;
-}
-  
-// MODIFIES: this
-// EFFECTS: advances world by one tick; ticks player's lantern and each torch; increments time.
-public void tickAll() {
-    player.getLantern().tick();
-    for (LightSource t : torches) t.tick();
-    time++;
-}
-
-
-// EFFECTS: returns set of visible tiles = union of tiles with total distance traveled along the grid
-//          <= radius from each lit source (player lantern + torches). 
-public Set<Point> visibleNow() {
-    Set<Point> vis = new HashSet<>();
-    addRadius(vis, player.getPos(), player.getLantern().effectiveRadius());
-    for (LightSource t : torches) {
-        if (t.isLit()) addRadius(vis, t.getPosition(), t.effectiveRadius());
+    
+    
+    // REQUIRES: rectangular tiles and non-null; play != null
+    // EFFECTS: constructs a cave, marks the player's start tile as discovered
+    public Cave(TileKind[][] tiles, Player player) {
+        this.height = tiles.length;
+        this.width = tiles[0].length;
+        this.tiles = tiles;
+        this.player = player;
+        discovered.add(player.getPos());
     }
-    return vis;
-}
-
-// REQUIRES: name != null && !name.isBlank()
-// MODIFIES: this
-// EFFECTS: if player's current tile is in discovered and no checkpoint with same (case-insensitive) name exists,
-//          adds a checkpoint (createdAtTick=time) and returns true; else returns false and no change.
-public boolean addCheckpoint(String name) {
-    return false;
-}
-
-// EFFECTS: returns a new list of checkpoints sorted by createdAtTick ascending
-public List<Checkpoint> listCheckpoints() {
-    List<Checkpoint> out = new ArrayList<>(checkpoints);
-    out.sort(Comparator.comparingLong(Checkpoint::getCreatedAtTick));
-    return out;
-}
-
-// MODIFIES: vis
-// EFFECTS: adds all in-bounds floor tiles within radius of center
-void addRadius(Set<Point> vis, Point center, int radius) {
-    if (radius < 0 || center == null) return;
-    for (int dy = -radius; dy <= radius; dy+++) {
-        for (int dx = -radius; dx <= radius; dx++) {
-            int x = center.x + dx, y = center.y + dy;
-            if (x >= 0 && y >= 0 && x < width && y < height && tiles[y][x] == TileKind.FLOOR) {
-                vis.add(new Point(x,y));
+    
+    // EFFECTS: returns true iff p in bounds and tiles[p] == FLOOR. //
+    public boolean isPassable(Point p) {
+        if (p.x < 0 || p.y < 0 || p.x >= width || p.y >= height) 
+            return false;
+        return tiles[p.y][p.x] == TileKind.FLOOR;
+    }
+    
+    
+    // MODIFIES: this
+    // EFFECTS: moves the player one tile if passable; marks discovered; returns true iff moved.
+    public boolean movePlayer(Direction d) {
+        boolean moved = player.move(d, this);
+        if (moved) discovered.add(player.getPos());
+        return moved;
+    }
+    
+    // MODIFIES: this
+    // EFFECTS: if 'where' is passable and inventory has a torch, consumes one torch and adds a torch at 'where';
+    //          returns true if torch was placed
+    public boolean placeTorch(Point where) {
+        if (!isPassable(where)) return false;
+        if (!player.getInventory().useTorch()) return false;
+        LightSource t = new LightSource(false, where, 60, 60, 1, true);
+        torches.add(t);
+        return true;
+    }
+      
+    // MODIFIES: this
+    // EFFECTS: advances world by one tick; ticks player's lantern and each torch; increments time.
+    public void tickAll() {
+        player.getLantern().tick();
+        for (LightSource t : torches) t.tick();
+        time++;
+    }
+    
+    
+    // EFFECTS: returns set of visible tiles = union of tiles with total distance traveled along the grid
+    //          <= radius from each lit source (player lantern + torches). 
+    public Set<Point> visibleNow() {
+        Set<Point> vis = new HashSet<>();
+        addRadius(vis, player.getPos(), player.getLantern().effectiveRadius());
+        for (LightSource t : torches) {
+            if (t.isLit()) addRadius(vis, t.getPosition(), t.effectiveRadius());
+        }
+        return vis;
+    }
+    
+    // REQUIRES: name != null && !name.isBlank()
+    // MODIFIES: this
+    // EFFECTS: if player's current tile is in discovered and no checkpoint with same (case-insensitive) name exists,
+    //          adds a checkpoint (createdAtTick=time) and returns true; else returns false and no change.
+    public boolean addCheckpoint(String name) {
+        return false;
+    }
+    
+    // EFFECTS: returns a new list of checkpoints sorted by createdAtTick ascending
+    public List<Checkpoint> listCheckpoints() {
+        List<Checkpoint> out = new ArrayList<>(checkpoints);
+        out.sort(Comparator.comparingLong(Checkpoint::getCreatedAtTick));
+        return out;
+    }
+    
+    // MODIFIES: vis
+    // EFFECTS: adds all in-bounds floor tiles within radius of center
+    void addRadius(Set<Point> vis, Point center, int radius) {
+        if (radius < 0 || center == null) return;
+        for (int dy = -radius; dy <= radius; dy++) {
+            for (int dx = -radius; dx <= radius; dx++) {
+                int x = center.x + dx, y = center.y + dy;
+                if (x >= 0 && y >= 0 && x < width && y < height && tiles[y][x] == TileKind.FLOOR) {
+                    vis.add(new Point(x,y));
+                }
             }
         }
     }
-}
-
-private boolean containsPoint(Set<Point> set, Point target) {
-    for (Point p : set) 
-        if (p.equals(target))
-            return true;
-            return false;
-}
-
-
+    
 public Player getPlayer() {
     return player;
 }
