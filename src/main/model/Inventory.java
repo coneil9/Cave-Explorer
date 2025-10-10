@@ -11,9 +11,10 @@ public final class Inventory {
 
     // MODIFIES: this
     // EFFECTS: increases fuel by max(0, amount)
-    public void addFuel(int amount){
-        if (amount > 0) 
+    public void addFuel(int amount) {
+        if (amount > 0) { 
             fuelUnits += amount;
+        }
     }
 
     // REQUIRES: amount >= 0
@@ -21,8 +22,9 @@ public final class Inventory {
     // EFFECTS: if fuelUnits >= amount, subtracts it and returns true; 
     //          else returns false and no change.
     public boolean useFuel(int amount) {
-        if (amount < 0) 
+        if (amount < 0) {
             return false;
+        }
         if (fuelUnits >= amount) {
             fuelUnits -= amount;
             return true;
@@ -32,14 +34,15 @@ public final class Inventory {
 
     // MODIFIES: this
     // EFFECTS: increase torch count by max(0, amount)
-    public void addTorch(int amount){
-        if (amount > 0)
+    public void addTorch(int amount) {
+        if (amount > 0) {
             torchCount += amount;
+        }
     }
 
     // MODIFIES: this
     // EFFECTS: if torchCount >= 1, decrements and return true; else false.
-    public boolean useTorch(){
+    public boolean useTorch() {
         if (torchCount >= 1) {
             torchCount--;
             return true;
@@ -48,12 +51,12 @@ public final class Inventory {
     }
 
     //EFFECTS: returns current fuel units 
-    public int getFuelUnits(){
+    public int getFuelUnits() {
         return fuelUnits;
     }
 
     //EFFECTS; returns current torch count
-    public int getTorchCount(){
+    public int getTorchCount() {
         return torchCount;
     }
 }

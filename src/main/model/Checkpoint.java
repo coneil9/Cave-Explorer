@@ -14,7 +14,7 @@ public final class Checkpoint {
     // MODIFIES: this
     // EFFECTS: Assigns a name and creates a new checkpoint at the given name, position,
     //          and creation tick.
-    public Checkpoint (String name, Point position, long createdAtTick) {
+    public Checkpoint(String name, Point position, long createdAtTick) {
         this.name = name;
         this.position = new Point(position);
         this.createdAtTick = createdAtTick;
@@ -28,7 +28,7 @@ public final class Checkpoint {
         return position;
     }
 
-    public long getCreatedAtTick () {
+    public long getCreatedAtTick() {
         return createdAtTick;
     }
 }

@@ -16,13 +16,13 @@ public final class LightSource {
     
     // REQUIRES: maxIntensity > 0; intensity in [0, maxIntensity]; decayPerTick >= 0
     // EFFECTS: constructs a light source; copies position if not null
-    public LightSource(boolean isLantern, Point position, int maxIntensity, int intensity, int decayPerTick, boolean lit) {
+    public LightSource(boolean isLantern, Point position, int maxIntensity, 
+                    int intensity, int decayPerTick, boolean lit) {
         this.isLantern = isLantern;
         this.position = (position == null) ? null : new Point(position);
         this.maxIntensity = maxIntensity;
         this.intensity = Math.max(0, Math.min(maxIntensity, intensity));
         this.decayPerTick = Math.max(0, decayPerTick);
-        this.lit = lit && this.intensity > 0;
     }
 
     // EFFECTS: returns non-negative radius from the current light intensity
@@ -35,17 +35,22 @@ public final class LightSource {
     // if intensity== 0
     public void tick() {
         intensity = Math.max(0, intensity - decayPerTick);
-        if (intensity == 0)
-        lit = false;
+        if (intensity == 0) {
+            lit = false;
+        }
     }
 
     // REQUIRES: amount >= 0
     // MODIFIES: this
     // EFFECTS: intensity = min(maxIntensity, intensity + amount); sets lit=true if intensity>0
-    public void relight(int amount){
-        if (amount < 0) return;
+    public void relight(int amount) {
+        if (amount < 0) {
+            return;
+        }
         intensity = Math.min(maxIntensity, intensity + amount);
-        if (intensity > 0) lit = true;
+        if (intensity > 0) {
+            lit = true;
+        }
     }
 
     // MODIFIES: this
@@ -54,21 +59,26 @@ public final class LightSource {
         decayPerTick = Math.max(0, newRate);
     }
 
-    public boolean isLantern(){
+    public boolean isLantern() {
         return isLantern;
     }
-    public Point getPosition(){
+
+    public Point getPosition() {
         return position == null ? null : new Point(position);
     }
+
     public int getMaxIntensity() {
-         return maxIntensity;
-         }
+        return maxIntensity;
+    }
+
     public int getIntensity() { 
         return intensity;
-     }
+    }
+
     public int getDecayPerTick() {
-         return decayPerTick;
-         }
+        return decayPerTick;
+    }
+
     public boolean isLit() {
         return lit; 
     }

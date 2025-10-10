@@ -20,19 +20,23 @@ public class Player {
     // MODIFIES: this
     // EFFECTS: attempts to move tile in direction d. If Cave.isPassable(target) is true,
     //          updates position and returns true; otherwise returns false and does not move.
-    public boolean move(Direction d, Cave cave){
+    public boolean move(Direction d, Cave cave) {
         Point p = new Point(pos);
-        switch (d) {                // use switch because it executes different blocks of code based on the value of a single expression. (more readable then if-else if statements)
-            case NORTH: p.translate(0, -1);         
-            break;   // break ensures that the program exits the switch statement, preventing the rest of them to be executed.
-            case SOUTH: p.translate(0, 1);
+       // use switch because it executes different blocks of code based on the value of a 
+       // single expression. //  (more readable then if-else if statements)
+        // break ensures that the program exits the switch statement,
+        // preventing the rest of them to be executed.   
+        switch (d) {    
+            case NORTH: p.translate(0, -1);             
+            break;                                                                                               
+            case SOUTH: p.translate(0, 1);         
             break;
             case EAST: p.translate(1, 0);
             break;
             case WEST: p.translate(-1, 0);
             break;
             default:
-            break;
+                break;
         }
         if (cave.isPassable(p)) {
             pos = p; 
@@ -45,8 +49,9 @@ public class Player {
     // MODIFIES: this
     // EFFECTS: if inv.useFuel(amount) then lantern.relight(amount) and returns true; else returns false.
     public boolean refuelLantern(int amount) {
-        if (amount < 0)
+        if (amount < 0) {
             return false;
+        }
         if (inv.useFuel(amount)) {
             lantern.relight(amount);
             return true;
@@ -54,16 +59,16 @@ public class Player {
         return false;
     } 
 
-public Point getPos() {
-    return new Point(pos);
-}
+    public Point getPos() {
+        return new Point(pos);
+    }
 
-public Inventory getInventory() {
-    return inv;
-}
+    public Inventory getInventory() {
+        return inv;
+    }
 
-public LightSource getLantern() {
-    return lantern;
-}
+    public LightSource getLantern() {
+        return lantern;
+    }
 }
 
