@@ -24,7 +24,7 @@ public final class Cave {
         this.width = tiles[0].length;
         this.tiles = tiles;
         this.player = player;
-        discovered.add(player.getPos());
+        discovered.add(new Point(player.getPos()));
     }
     
     // EFFECTS: returns true iff p in bounds and tiles[p] == FLOOR. //
@@ -39,7 +39,7 @@ public final class Cave {
     // EFFECTS: moves the player one tile if passable; marks discovered; returns true iff moved.
     public boolean movePlayer(Direction d) {
         boolean moved = player.move(d, this);
-        if (moved) discovered.add(player.getPos());
+        if (moved) discovered.add(new Point (player.getPos()));
         return moved;
     }
     
@@ -79,7 +79,16 @@ public final class Cave {
     // EFFECTS: if player's current tile is in discovered and no checkpoint with same (case-insensitive) name exists,
     //          adds a checkpoint (createdAtTick=time) and returns true; else returns false and no change.
     public boolean addCheckpoint(String name) {
-        return false;
+        if (name == null || name.isBlank()) 
+            return false;
+            Point here = player.getPos();
+            if (!discovered.contains(here)) return false;
+            for (Checkpoint c : checkpoints) {
+                if (c.getName().equalsIgnoreCase(name))
+                return false;
+            }
+            checkpoints.add(new Checkpoint(name, here, time));
+            return true;
     }
     
     // EFFECTS: returns a new list of checkpoints sorted by createdAtTick ascending

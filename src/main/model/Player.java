@@ -22,11 +22,17 @@ public class Player {
     //          updates position and returns true; otherwise returns false and does not move.
     public boolean move(Direction d, Cave cave){
         Point p = new Point(pos);
-        switch (d) {
-            case NORTH: p.translate(0, -1);
+        switch (d) {                // use switch because it executes different blocks of code based on the value of a single expression. (more readable then if-else if statements)
+            case NORTH: p.translate(0, -1);         
+            break;   // break ensures that the program exits the switch statement, preventing the rest of them to be executed.
             case SOUTH: p.translate(0, 1);
+            break;
             case EAST: p.translate(1, 0);
+            break;
             case WEST: p.translate(-1, 0);
+            break;
+            default:
+            break;
         }
         if (cave.isPassable(p)) {
             pos = p; 

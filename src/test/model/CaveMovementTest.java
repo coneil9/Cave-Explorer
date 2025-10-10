@@ -25,4 +25,27 @@ class CaveMovementTest {
         assertFalse(cave.movePlayer(Direction.SOUTH));     // wall
         assertEquals(2, cave.getDiscovered().size());
     }
+
+    @Test 
+    void testAddedToCatchBug() {
+    TileKind[][] tiles = {
+        {W(),W(),W()},
+        {W(),F(),F()},
+        {W(),W(),W()}
+    };
+    Inventory inv = new Inventory();
+    LightSource lantern = new LightSource(true, null, 80, 30, 0, true);
+    Player player = new Player(new Point(1,1), lantern, inv);
+    Cave cave = new Cave(tiles, player);
+
+   
+        assertTrue(cave.getDiscovered().contains(new Point(1,1)));
+        assertTrue(cave.movePlayer(Direction.EAST));
+        assertTrue(cave.getDiscovered().contains(new Point(2, 1)));
+        assertEquals(2, cave.getDiscovered().size());
+
+
+        
+    }
+
 }
