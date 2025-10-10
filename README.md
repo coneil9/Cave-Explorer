@@ -14,8 +14,9 @@ Players who want a minimalist, offline, text-based exploration experience and st
 Because I have always wanted to build a game that’s feasible for a beginner but still demonstrates strong software construction
 
 ## User Stories
-- As a user, I want to place a torch so I can create a safe lit area. (add multiple X to Y)
-- As a user, I want to view a list of my checkpoints (name + coordinates) so I can plan where to head next. (view a list)
+- As a user, I want to add checkpoints, with a given name at the player location. (Add X to Y)
+- As a user, I want to view a list of my checkpoints (name + coordinates) so remember my destinations. (List of X's in my Y)
+- As a user, I want to place a torch so I can create a safe lit area. 
 - As a user, I want to refuel my lantern so I can keep exploring deeper.  
 - As a user, I want to advance time by one tick to see lights decay.
 
