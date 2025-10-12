@@ -1,6 +1,6 @@
 # My Personal Project
 
-# Cave Lantern
+# Cave Explorer
 
 ### A Java desktop console game about light, exploration, and checkpoints
 
