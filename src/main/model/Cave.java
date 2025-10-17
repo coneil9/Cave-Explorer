@@ -124,7 +124,8 @@ public final class Cave {
         }
         for (int dy = -radius; dy <= radius; dy++) {
             for (int dx = -radius; dx <= radius; dx++) {
-                int x = center.x + dx, y = center.y + dy;
+                int x = center.x + dx;
+                int y = center.y + dy;
                 if (x >= 0 && y >= 0 && x < width && y < height && tiles[y][x] == TileKind.FLOOR) {
                     vis.add(new Point(x,y));
                 }

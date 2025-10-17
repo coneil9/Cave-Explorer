@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 class LightSourceTest {
     @Test
     void testTickExtinguishesAtZero() {
-        LightSource t = new LightSource(false, new Point(1,1), 20, 1, 5 ,true);
+        LightSource t = new LightSource(false, new Point(1,1), 20, 1, 5, true);
         t.tick();
         assertEquals(0, t.getIntensity());
         assertFalse(t.isLit());

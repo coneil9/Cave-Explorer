@@ -27,17 +27,17 @@ public final class CaveLanternApp {
     // MODIFIES: this
     // EFFECTS: builds a tiny demo map and creates a player with a lantern and inventory
     private void initWorld() {
-        TileKind W = TileKind.WALL;
-        TileKind F = TileKind.FLOOR;
+        TileKind wall = TileKind.WALL;
+        TileKind floor = TileKind.FLOOR;
 
         TileKind[][] tiles = new TileKind[][] {
-            {W,W,W,W,W,W,W,W,W,W,W},
-            {W,F,F,F,F,F,F,F,F,F,W},
-            {W,F,W,W,F,F,F,W,F,F,W},
-            {W,F,F,F,F,W,F,F,F,F,W},
-            {W,F,F,F,F,F,F,F,W,F,W},
-            {W,F,F,F,F,F,F,F,F,F,W},
-            {W,W,W,W,W,W,W,W,W,W,W}
+            {wall,wall,wall,wall,wall,wall,wall,wall,wall,wall,wall},
+            {wall,floor,floor,floor,floor,floor,floor,floor,floor,floor,wall},
+            {wall,floor,wall,wall,floor,floor,floor,wall,floor,floor,wall},
+            {wall,floor,floor,floor,floor,wall,floor,floor,floor,floor,wall},
+            {wall,floor,floor,floor,floor,floor,floor,floor,wall,floor,wall},
+            {wall,floor,floor,floor,floor,floor,floor,floor,floor,floor,wall},
+            {wall,wall,wall,wall,wall,wall,wall,wall,wall,wall,wall}
         };
 
         Inventory inv = new Inventory();

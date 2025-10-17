@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class InventoryTest {
     @Test
-    void addAndUseFuel(){
+    void addAndUseFuel() {
         Inventory inv = new Inventory();
         inv.addFuel(10);
         assertEquals(10, inv.getFuelUnits());
@@ -18,7 +18,7 @@ class InventoryTest {
     }
     
     @Test
-    void addAndUseTorch(){
+    void addAndUseTorch() {
         Inventory inv = new Inventory();
         inv.addTorch(2);
         assertEquals(2, inv.getTorchCount());

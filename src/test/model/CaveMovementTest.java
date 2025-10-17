@@ -5,15 +5,20 @@ import java.awt.Point;
 import static org.junit.jupiter.api.Assertions.*;
 
 class CaveMovementTest {
-    private TileKind F() { return TileKind.FLOOR; }
-    private TileKind W() { return TileKind.WALL; }
+    private TileKind floor() { 
+        return TileKind.FLOOR; 
+    }
+
+    private TileKind wall() { 
+        return TileKind.WALL; 
+    }
 
     @Test
     void testMoveAndDiscover() {
         TileKind[][] tiles = {
-            {W(),W(),W()},
-            {W(),F(),F()},
-            {W(),W(),W()}
+            {wall(),wall(),wall()},
+            {wall(),floor(),floor()},
+            {wall(),wall(),wall()}
         };
         Inventory inv = new Inventory();
         LightSource lantern = new LightSource(true, null, 80, 30, 0, true);
@@ -28,15 +33,15 @@ class CaveMovementTest {
 
     @Test 
     void testAddedToCatchBug() {
-    TileKind[][] tiles = {
-        {W(),W(),W()},
-        {W(),F(),F()},
-        {W(),W(),W()}
-    };
-    Inventory inv = new Inventory();
-    LightSource lantern = new LightSource(true, null, 80, 30, 0, true);
-    Player player = new Player(new Point(1,1), lantern, inv);
-    Cave cave = new Cave(tiles, player);
+        TileKind[][] tiles = {
+            {wall(),wall(),wall()},
+            {wall(),floor(),floor()},
+            {wall(),wall(),wall()}
+        };
+        Inventory inv = new Inventory();
+        LightSource lantern = new LightSource(true, null, 80, 30, 0, true);
+        Player player = new Player(new Point(1,1), lantern, inv);
+        Cave cave = new Cave(tiles, player);
 
    
         assertTrue(cave.getDiscovered().contains(new Point(1,1)));

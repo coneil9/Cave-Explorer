@@ -5,16 +5,21 @@ import java.awt.Point;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
-class CaveCheckpointTest {
-    private TileKind F() { return TileKind.FLOOR; }
-    private TileKind W() { return TileKind.WALL; }
+class CaveCheckPointTest {
+    private TileKind floor() { 
+        return TileKind.FLOOR; 
+    }
+
+    private TileKind wall() { 
+        return TileKind.WALL; 
+    }
 
     @Test
     void testAddCheckpoint() {
         TileKind[][] tiles = {
-            {W(),W(),W()},
-            {W(),F(),W()},
-            {W(),W(),W()}
+            {wall(),wall(),wall()},
+            {wall(),floor(),wall()},
+            {wall(),wall(),wall()}
         };
         Inventory inv = new Inventory();
         LightSource lantern = new LightSource(true, null, 80, 50, 0, true);

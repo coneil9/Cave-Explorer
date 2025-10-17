@@ -6,17 +6,22 @@ import java.util.Set;
 import static org.junit.jupiter.api.Assertions.*;
 
 class CaveVisibilityTest {
-    private TileKind F() { return TileKind.FLOOR; }
-    private TileKind W() { return TileKind.WALL; }
+    private TileKind floor() { 
+        return TileKind.FLOOR; 
+    }
+
+    private TileKind wall() { 
+        return TileKind.WALL; 
+    }
 
     @Test
     void testVisibleNowUsesRadiusNoOcclusion() {
         TileKind[][] tiles = {
-            {W(),W(),W(),W(),W()},
-            {W(),F(),F(),F(),W()},
-            {W(),F(),F(),F(),W()},
-            {W(),F(),F(),F(),W()},
-            {W(),W(),W(),W(),W()}
+            {wall(),wall(),wall(),wall(),wall()},
+            {wall(),floor(),floor(),floor(),wall()},
+            {wall(),floor(),floor(),floor(),wall()},
+            {wall(),floor(),floor(),floor(),wall()},
+            {wall(),wall(),wall(),wall(),wall()}
         };
         Inventory inv = new Inventory();
         LightSource lantern = new LightSource(true, null, 80, 30, 0, true); // radius = 3

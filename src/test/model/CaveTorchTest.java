@@ -5,15 +5,20 @@ import java.awt.Point;
 import static org.junit.jupiter.api.Assertions.*;
 
 class CaveTorchTest {
-    private TileKind F() { return TileKind.FLOOR; }
-    private TileKind W() { return TileKind.WALL; }
+    private TileKind floor() { 
+        return TileKind.FLOOR; 
+    }
+
+    private TileKind wall() { 
+        return TileKind.WALL; 
+    }
 
     @Test
     void testPlaceTorchRequiresTorchAndFloor() {
         TileKind[][] tiles = {
-            {W(),W(),W()},
-            {W(),F(),W()},
-            {W(),W(),W()}
+            {wall(),wall(),wall()},
+            {wall(),floor(),wall()},
+            {wall(),wall(),wall()}
         };
         Inventory inv = new Inventory();
         inv.addTorch(1);
@@ -29,9 +34,9 @@ class CaveTorchTest {
     @Test
     void testTickDecaysTorches() {
         TileKind[][] tiles = {
-            {W(),W(),W()},
-            {W(),F(),W()},
-            {W(),W(),W()}
+            {wall(),wall(),wall()},
+            {wall(),floor(),wall()},
+            {wall(),wall(),wall()}
         };
         Inventory inv = new Inventory();
         inv.addTorch(1);
