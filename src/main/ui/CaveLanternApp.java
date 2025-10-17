@@ -131,7 +131,7 @@ public final class CaveLanternApp {
     // EFFECTS: Prints current player status
     private void printStatus() {
         Player p = cave.getPlayer();
-        System.out.printf("Pos=(%d,$d) Lantern=%d Torches=%d Fuel=%d Time=%d%n",
+        System.out.printf("Pos=(%d,%d) Lantern=%d Torches=%d Fuel=%d Time=%d%n",
                 p.getPos().x, p.getPos().y,
                 p.getLantern().getIntensity(),
                 p.getInventory().getTorchCount(),

@@ -37,7 +37,7 @@ public final class Cave {
     
     
     // MODIFIES: this
-    // EFFECTS: moves the player one tile if passable; marks discovered; returns true iff moved.
+    // EFFECTS: moves the player one tile if passable; marks discovered; returns true if moved.
     public boolean movePlayer(Direction d) {
         boolean moved = player.move(d, this);
         if (moved) {
@@ -114,7 +114,10 @@ public final class Cave {
     }
     
     // MODIFIES: vis
-    // EFFECTS: adds all in-bounds floor tiles within radius of center
+    // EFFECTS: is given a tile, and a non-negative radius,
+    // and adds all in-bounds floor tiles within radius of center
+    // into the set of visible tiles as long as the tile is in the
+    // bounds and is a tileKind of floor.
     void addRadius(Set<Point> vis, Point center, int radius) {
         if (radius < 0 || center == null) { 
             return;

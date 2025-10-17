@@ -7,6 +7,7 @@ public final class Inventory {
     // EFFECTS: constructs an empty inventory (0 fuel, 0 torches)
     public Inventory() {
         // stub
+
     }
 
     // MODIFIES: this
