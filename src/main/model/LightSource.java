@@ -25,6 +25,7 @@ public final class LightSource implements Writable {
         this.maxIntensity = maxIntensity;
         this.intensity = Math.max(0, Math.min(maxIntensity, intensity));
         this.decayPerTick = Math.max(0, decayPerTick);
+        this.lit = lit && (this.intensity > 0);
     }
 
     // EFFECTS: returns non-negative radius from the current light intensity

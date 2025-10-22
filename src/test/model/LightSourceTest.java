@@ -36,7 +36,7 @@ class LightSourceTest {
         assertEquals(60, torch.getMaxIntensity());
         assertEquals(50, torch.getIntensity());
         assertEquals(2, torch.getDecayPerTick());
-        assertFalse(torch.isLit());
+        assertTrue(torch.isLit());
 
         Point point1 = torch.getPosition();
         assertNotNull(point1);
@@ -53,13 +53,13 @@ class LightSourceTest {
         // With Decay = 0, tick shouldnt change intensity
         s.tick();
         assertEquals(10, s.getIntensity());
-        assertFalse(s.isLit());
+        assertTrue(s.isLit());
         // set a positive decay and verify tick reduces intensity correctly
         s.setDecayTick(3);
         assertEquals(3, s.getDecayPerTick());
         s.tick();
         assertEquals(7, s.getIntensity());
-        assertFalse(s.isLit());
+        assertTrue(s.isLit());
 
 
 

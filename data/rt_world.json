@@ -1,0 +1,50 @@
+{
+  "tiles": [
+    "WWWWW",
+    "WFFFW",
+    "WFFFW",
+    "WFFFW",
+    "WWWWW"
+  ],
+  "discovered": [{
+    "x": 2,
+    "y": 2
+  }],
+  "width": 5,
+  "checkpoints": [{
+    "pos": {
+      "x": 2,
+      "y": 2
+    },
+    "name": "Base",
+    "tick": 0
+  }],
+  "time": 2,
+  "torches": [{
+    "intensity": 58,
+    "pos": {
+      "x": 2,
+      "y": 2
+    },
+    "max": 60,
+    "lit": true,
+    "decay": 1
+  }],
+  "inventory": {
+    "fuel": 25,
+    "torches": 1
+  },
+  "height": 5,
+  "player": {
+    "pos": {
+      "x": 2,
+      "y": 2
+    },
+    "lantern": {
+      "intensity": 38,
+      "max": 80,
+      "lit": true,
+      "decay": 1
+    }
+  }
+}

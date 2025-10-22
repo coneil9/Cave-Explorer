@@ -9,8 +9,8 @@ public final class Inventory implements Writable {
 
     // EFFECTS: constructs an empty inventory (0 fuel, 0 torches)
     public Inventory() {
-        this.fuelUnits = fuelUnits;
-        this.torchCount = torchCount;
+        this.fuelUnits = 0;
+        this.torchCount = 0;
     }
 
     // MODIFIES: this

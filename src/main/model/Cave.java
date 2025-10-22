@@ -211,7 +211,6 @@ public final class Cave implements Writable {
     }
 
     // ---------- RAW setters for persistence (package-private) ----------
-
     /** REQUIRES: torch != null && !torch.isLantern()
      *  MODIFIES: this
      *  EFFECTS: adds a torch directly (no inventory consumption). For persistence only. */

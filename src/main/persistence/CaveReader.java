@@ -42,7 +42,9 @@ public final class CaveReader {
 
         // 3) player + lantern
         JSONObject pj = root.getJSONObject("player");
-        Point ppos = parsePoint(pj.getJSONObject("pos"));
+        Point ppos = new Point(
+            pj.getJSONObject("pos").getInt("x"),
+            pj.getJSONObject("pos").getInt("y"));
         JSONObject lj = pj.getJSONObject("lantern");
         LightSource lantern = new LightSource(true, null,
                 lj.getInt("max"),
@@ -56,6 +58,7 @@ public final class CaveReader {
 
         // 5) time
         long time = root.getLong("time");
+        model.CaveLoadSupport.setTimeRaw(cave, time);
         // advance cave time to match (tickAll only increments, so set internal field via loop or setter).
         // For MVP (no side effects in tick on empty torches), we'll add a simple package-private setter OR loop  (see note below).
 
@@ -69,7 +72,7 @@ public final class CaveReader {
                     tj.getInt("intensity"),
                     tj.getInt("decay"),
                     tj.getBoolean("lit"));
-            cave.placeTorch(tpos); // consumes inventory—so instead add directly (see note below)
+            CaveLoadSupport.addTorchRaw(cave, torch); // consumes inventory—so instead add directly (see note below)
             // Better: add a package-private addTorch(LightSource torch) to Cave to avoid inventory coupling during load.
         }
 
