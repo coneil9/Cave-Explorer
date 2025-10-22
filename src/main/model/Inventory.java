@@ -1,13 +1,16 @@
 package model;
 
-public final class Inventory {
+import org.json.JSONObject;
+import persistence.Writable;
+
+public final class Inventory implements Writable {
     private int fuelUnits;
     private int torchCount;
 
     // EFFECTS: constructs an empty inventory (0 fuel, 0 torches)
     public Inventory() {
-        // stub
-
+        this.fuelUnits = fuelUnits;
+        this.torchCount = torchCount;
     }
 
     // MODIFIES: this
@@ -59,5 +62,14 @@ public final class Inventory {
     //EFFECTS; returns current torch count
     public int getTorchCount() {
         return torchCount;
+    }
+
+    /** EFFECTS: returns JSON: { fuel, torches } */
+    @Override
+    public JSONObject toJson() {
+        JSONObject o = new JSONObject();
+        o.put("fuel", fuelUnits);
+        o.put("torches", torchCount);
+        return o;
     }
 }

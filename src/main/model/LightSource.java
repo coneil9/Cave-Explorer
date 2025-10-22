@@ -1,12 +1,14 @@
 package model;
 
+import org.json.JSONObject;
+import persistence.Writable;
 import java.awt.Point;
 
 // A light source with intensity that can decay each tick.
 // For the lantern the position can be null because it is attached to the player position
 // For the torches the position is the tile where it is placed.
 
-public final class LightSource {
+public final class LightSource implements Writable {
     private final boolean isLantern;
     private final Point position;
     private final int maxIntensity;
@@ -81,5 +83,32 @@ public final class LightSource {
 
     public boolean isLit() {
         return lit; 
+    }
+
+    /**
+     * EFFECTS: For torches (isLantern==false), returns JSON:
+     *          { pos:{x,y}, max, intensity, decay, lit }
+     *          For lantern, returns an empty object; Cave handles lantern serialization.
+     */
+    @Override
+    public JSONObject toJson() {
+        JSONObject o = new JSONObject();
+        if (!isLantern) {
+            o.put("pos", pointToJson(position));
+            o.put("max", maxIntensity);
+            o.put("intensity", intensity);
+            o.put("decay", decayPerTick);
+            o.put("lit", lit);
+        }
+        return o;
+    }
+
+    /** EFFECTS: helper to encode a Point (null-safe: returns null) */
+    private static JSONObject pointToJson(Point p) {
+        if (p == null) return null;
+        JSONObject j = new JSONObject();
+        j.put("x", p.x);
+        j.put("y", p.y);
+        return j;
     }
 }

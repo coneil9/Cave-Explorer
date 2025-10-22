@@ -1,10 +1,12 @@
 package model;
 
 import java.awt.Point;
+import persistence.Writable;
+import org.json.JSONObject;
 
 // The player: position, lantern on player, and inventory
 
-public class Player {
+public class Player implements Writable {
     private Point pos;
     private final LightSource lantern;
     private final Inventory inv;
@@ -69,6 +71,28 @@ public class Player {
 
     public LightSource getLantern() {
         return lantern;
+    }
+
+    /** EFFECTS: returns JSON: { pos:{x,y}, lantern:{max,intensity,decay,lit} } */
+    @Override
+    public JSONObject toJson() {
+        JSONObject o = new JSONObject();
+        o.put("pos", pointToJson(pos));
+        JSONObject L = new JSONObject();
+        L.put("max", lantern.getMaxIntensity());
+        L.put("intensity", lantern.getIntensity());
+        L.put("decay", lantern.getDecayPerTick());
+        L.put("lit", lantern.isLit());
+        o.put("lantern", L);
+        return o;
+    }
+
+    /** EFFECTS: helper to encode a Point */
+    private static JSONObject pointToJson(Point p) {
+        JSONObject j = new JSONObject();
+        j.put("x", p.x);
+        j.put("y", p.y);
+        return j;
     }
 }
 

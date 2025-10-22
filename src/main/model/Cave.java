@@ -1,12 +1,14 @@
 package model;
 
-
+import org.json.JSONArray;
+import org.json.JSONObject;
+import persistence.Writable;
 import java.awt.Point;
 import java.util.*;
 
 // The cave model, with the small grid, player, torches, checkpoints, discovered tiles, and time.
 
-public final class Cave {
+public final class Cave implements Writable {
     private final int width;
     private final int height;
     private final TileKind[][] tiles;
@@ -148,5 +150,94 @@ public final class Cave {
     public List<LightSource> getTorches() {
         return new ArrayList<>(torches);
     }   
+
+    /** EFFECTS: returns a JSON object for the entire cave state */
+    @Override
+    public JSONObject toJson() {
+        JSONObject root = new JSONObject();
+        root.put("width", width);
+        root.put("height", height);
+        root.put("tiles", tilesToJson());
+        root.put("time", time);
+        root.put("player", player.toJson());
+        root.put("inventory", player.getInventory().toJson());
+        root.put("torches", torchesToJson());
+        root.put("checkpoints", checkpointsToJson());
+        root.put("discovered", discoveredToJson());
+        return root;
+    }
+
+    /** EFFECTS: encodes tiles as array of strings with 'W'/'F' */
+    private JSONArray tilesToJson() {
+        JSONArray arr = new JSONArray();
+        for (int y = 0; y < height; y++) {
+            StringBuilder sb = new StringBuilder(width);
+            for (int x = 0; x < width; x++) {
+                sb.append(tiles[y][x] == TileKind.WALL ? 'W' : 'F');
+            }
+            arr.put(sb.toString());
+        }
+        return arr;
+    }
+
+    /** EFFECTS: encodes torches (non-lantern light sources) */
+    private JSONArray torchesToJson() {
+        JSONArray arr = new JSONArray();
+        for (LightSource t : torches) {
+            arr.put(t.toJson()); // for torches, toJson includes position+fields
+        }
+        return arr;
+    }
+
+    /** EFFECTS: encodes checkpoints */
+    private JSONArray checkpointsToJson() {
+        JSONArray arr = new JSONArray();
+        for (Checkpoint c : checkpoints) {
+            arr.put(c.toJson());
+        }
+        return arr;
+    }
+
+    /** EFFECTS: encodes discovered points as [{x,y},...] */
+    private JSONArray discoveredToJson() {
+        JSONArray arr = new JSONArray();
+        for (Point p : discovered) {
+            JSONObject j = new JSONObject();
+            j.put("x", p.x);
+            j.put("y", p.y);
+            arr.put(j);
+        }
+        return arr;
+    }
+
+    // ---------- RAW setters for persistence (package-private) ----------
+
+    /** REQUIRES: torch != null && !torch.isLantern()
+     *  MODIFIES: this
+     *  EFFECTS: adds a torch directly (no inventory consumption). For persistence only. */
+    void addTorchRaw(LightSource torch) {
+        torches.add(torch);
+    }
+
+    /** REQUIRES: cp != null
+     *  MODIFIES: this
+     *  EFFECTS: adds a checkpoint directly (bypasses uniqueness & discovered checks). For persistence only. */
+    void addCheckpointRaw(Checkpoint cp) {
+        checkpoints.add(cp);
+    }
+
+    /** REQUIRES: p != null
+     *  MODIFIES: this
+     *  EFFECTS: adds a discovered snapshot directly. For persistence only. */
+    void addDiscoveredRaw(Point p) {
+        discovered.add(new Point(p));
+    }
+
+    /** REQUIRES: t >= 0
+     *  MODIFIES: this
+     *  EFFECTS: sets world time directly. For persistence only. */
+    void setTimeRaw(long t) {
+        time = Math.max(0L, t);
+    }
 
 }
