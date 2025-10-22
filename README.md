@@ -19,4 +19,5 @@ Because I have always wanted to build a game that’s feasible for a beginner bu
 - As a user, I want to place a torch so I can create a safe lit area. 
 - As a user, I want to refuel my lantern so I can keep exploring deeper.  
 - As a user, I want to advance time by one tick to see lights decay.
-
+- As a user, I want to be able to save the entire cave state (map, player, lantern, inventory, visible tiles, checkpoints) to a JSON File when I choose to so I dont lose progress.
+- As a user, I want to be able to load a saved state from a JSON File and resume exactly where I left off. 
