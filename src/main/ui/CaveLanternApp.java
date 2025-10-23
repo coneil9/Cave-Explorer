@@ -3,6 +3,8 @@ package ui;
 import model.*;
 import java.awt.Point;
 import java.util.Scanner;
+import persistence.CaveWriter;
+import persistence.CaveReader;
 
 
 public final class CaveLanternApp {
@@ -51,81 +53,112 @@ public final class CaveLanternApp {
     }
 
     // MODIFIES: this (may change cave state)
-    // EFFECTS: parses the command and calls model methods, prints results.
-    private void handle(String line) {
-        if (line.isEmpty()) {
-            return;
-        }
-        String lc = line.toLowerCase();
+// EFFECTS: routes a command to a small handler; keeps this method short for checkstyle
+private void handle(String line) {
+    if (line == null) return;
+    line = line.trim();
+    if (line.isEmpty()) return;
 
-        if (lc.equals("quit")) {
-            running = false;
-            return;
-        }
-        if (lc.equals("help")) {
-            printHelp();
-            return;
-        }
-        if (lc.equals("status")) {
-            printStatus();
-            return;
-        }
-        if (lc.equals("look")) {
-            printVisible();
-            return;
-        }
-        if (lc.startsWith("move ")) {
-            String dirText = line.substring(5).trim(); // keep original case for enum mapping
-            Direction d = parseDirection(dirText);
-            if (d == null) {
-                System.out.println("Use: move N|S|E|W or NORTH|SOUTH|EAST|WEST");
-                return;
-            }
-            boolean moved = cave.movePlayer(d);
-            System.out.println(moved ? "Moved." : "Blocked.");
-            return;
-        }
+    String[] parts = line.split("\\s+", 3);
+    String cmd = parts[0].toLowerCase();
 
-        if (lc.equals("torch")) {
-            // Place torch at current player tile (simple MVP rule)
-            Point here = cave.getPlayer().getPos();
-            boolean ok = cave.placeTorch(here);
-            System.out.println(ok ? "Placed torch." : "Could not place torch (need torch item and FLOOR tile).");
+    switch (cmd) {
+        case "quit": running = false; break;
+        case "help": printHelp(); break;
+        case "status": printStatus(); break;
+        case "look": printVisible(); break;
+        case "move": handleMove(parts.length > 1 ? parts[1] : ""); break;
+        case "torch": handleTorch(); break;
+        case "refuel": handleRefuel(parts.length > 1 ? parts[1] : ""); break;
+        case "tick": handleTick(); break;
+        case "checkpoint": handleCheckpoint(parts); break;
+        case "checkpoints": handleCheckpoints(); break;
+        case "save": handleSave(parts.length > 1 ? parts[1] : ""); break;
+        case "load": handleLoad(parts.length > 1 ? parts[1] : ""); break;
+        default: System.out.println("Unknown command. Type 'help'."); break;
+        }
+    }
+
+    private void handleMove(String dirText) {
+        Direction d = parseDirection(dirText);
+        if (d == null) {
+            System.out.println("Use: move N|S|E|W or NORTH|SOUTH|EAST|WEST");
             return;
         }
+        boolean moved = cave.movePlayer(d);
+        System.out.println(moved ? "Moved." : "Blocked.");
+    }
 
-        if (lc.startsWith("refuel ")) {
-            String amtText = line.substring(7).trim();
-            int amount = parseIntSafe(amtText);
-            if (amount < 0) {
-                System.out.println("Use: refuel <non-negative amount>");
-                return;
-            }
-            boolean ok = cave.getPlayer().refuelLantern(amount);
-            System.out.println(ok ? "Refueled." : "Refuel failed (not enough fuel?).");
+    private void handleTorch() {
+        Point here = cave.getPlayer().getPos();
+        boolean ok = cave.placeTorch(here);
+        System.out.println(ok ? "Placed torch."
+            : "Could not place torch (need torch item and FLOOR tile).");
+    }
+
+    private void handleRefuel(String amtText) {
+        int amount = parseIntSafe(amtText);
+        if (amount < 0) {
+            System.out.println("Use: refuel <non-negative amount>");
             return;
         }
+        boolean ok = cave.getPlayer().refuelLantern(amount);
+        System.out.println(ok ? "Refueled." : "Refuel failed (not enough fuel?).");
+    }
 
-        if (lc.equals("tick")) {
-            cave.tickAll();
-            System.out.println("Time advanced to " + cave.getTime() + ".");
+    private void handleTick() {
+        cave.tickAll();
+        System.out.println("Time advanced to " + cave.getTime() + ".");
+    }
+
+    private void handleCheckpoint(String[] parts) {
+        // supports "checkpoint add <name>"
+        if (parts.length >= 2 && parts[1].equalsIgnoreCase("add")) {
+        String name = (parts.length == 3) ? parts[2].trim() : "";
+        if (name.isBlank()) {
+            System.out.println("Use: checkpoint add <name>");
             return;
         }
+        boolean ok = cave.addCheckpoint(name);
+        System.out.println(ok ? "Checkpoint added."
+                : "Checkpoint failed (need visited tile and unique name).");
+        } else {
+            System.out.println("Use: checkpoint add <name>");
+        }
+    }
 
-        if (lc.startsWith("checkpoint add ")) {
-            String name = line.substring("checkpoint add ".length()).trim();
-            boolean ok = cave.addCheckpoint(name);
-            System.out.println(ok ? "Checkpoint added." : "Checkpoint failed (need visited tile and unique name).");
+    private void handleCheckpoints() {
+        cave.listCheckpoints().forEach(c ->
+            System.out.printf("- %s @ (%d,%d)%n",
+                    c.getName(), c.getPosition().x, c.getPosition().y));
+    }
+
+    private void handleSave(String name) {
+        if (name == null || name.isBlank()) {
+            System.out.println("Use: save <name>");
             return;
         }
+        String path = "./data/" + (name.endsWith(".json") ? name : name + ".json");
+        try {
+            new CaveWriter(path).write(cave);
+            System.out.println("Saved to " + path);
+        } catch (Exception e) {
+            System.out.println("Save failed: " + e.getMessage());
+        }
+    }
 
-        if (lc.equals("checkpoints")) {
-            cave.listCheckpoints().forEach(c ->
-                    System.out.printf("- %s @ (%d,%d)%n", c.getName(), c.getPosition().x, c.getPosition().y));
+    private void handleLoad(String name) {
+        if (name == null || name.isBlank()) {
+            System.out.println("Use: load <name>");
             return;
         }
-
-        System.out.println("Unknown command. Type 'help' to see commands.");
+        String path = "./data/" + (name.endsWith(".json") ? name : name + ".json");
+        try {
+            cave = new CaveReader(path).read();  // replace current world
+            System.out.println("Loaded from " + path);
+        } catch (Exception e) {
+            System.out.println("Load failed: " + e.getMessage());
+        }
     }
 
     // EFFECTS: Prints current player status
@@ -194,6 +227,10 @@ public final class CaveLanternApp {
                 "  checkpoint add <name>           - create a checkpoint here\n" 
                 +
                 "  checkpoints                     - list checkpoints\n" 
+                +
+                "  save <name>                     - save world to .data/<name>.json\n"
+                +
+                "  load<name>                      - load world from .data/<name>.json\n"
                 +
                 "  help                            - show this help\n" 
                 +
