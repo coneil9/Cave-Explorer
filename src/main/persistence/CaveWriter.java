@@ -13,10 +13,14 @@ public final class CaveWriter {
     private final String path;
 
     /** REQUIRES: path starts with "./data/" */
-    public CaveWriter(String path) { this.path = path; }
+    public CaveWriter(String path) {
+        this.path = path; 
+    }
 
     /** EFFECTS: returns the target path string */
-    public String getPath() { return path; }
+    public String getPath() { 
+        return path; 
+    }
 
     /**
      * REQUIRES: cave != null

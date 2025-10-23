@@ -106,7 +106,9 @@ public final class LightSource implements Writable {
 
     /** EFFECTS: helper to encode a Point (null-safe: returns null) */
     private static JSONObject pointToJson(Point p) {
-        if (p == null) return null;
+        if (p == null) {
+            return null;
+        }
         JSONObject j = new JSONObject();
         j.put("x", p.x);
         j.put("y", p.y);

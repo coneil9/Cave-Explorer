@@ -78,12 +78,12 @@ public class Player implements Writable {
     public JSONObject toJson() {
         JSONObject o = new JSONObject();
         o.put("pos", pointToJson(pos));
-        JSONObject L = new JSONObject();
-        L.put("max", lantern.getMaxIntensity());
-        L.put("intensity", lantern.getIntensity());
-        L.put("decay", lantern.getDecayPerTick());
-        L.put("lit", lantern.isLit());
-        o.put("lantern", L);
+        JSONObject l = new JSONObject();
+        l.put("max", lantern.getMaxIntensity());
+        l.put("intensity", lantern.getIntensity());
+        l.put("decay", lantern.getDecayPerTick());
+        l.put("lit", lantern.isLit());
+        o.put("lantern", l);
         return o;
     }
 

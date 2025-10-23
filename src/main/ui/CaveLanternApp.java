@@ -54,28 +54,43 @@ public final class CaveLanternApp {
 
     // MODIFIES: this (may change cave state)
 // EFFECTS: routes a command to a small handler; keeps this method short for checkstyle
-private void handle(String line) {
-    if (line == null) return;
-    line = line.trim();
-    if (line.isEmpty()) return;
-
-    String[] parts = line.split("\\s+", 3);
-    String cmd = parts[0].toLowerCase();
-
-    switch (cmd) {
-        case "quit": running = false; break;
-        case "help": printHelp(); break;
-        case "status": printStatus(); break;
-        case "look": printVisible(); break;
-        case "move": handleMove(parts.length > 1 ? parts[1] : ""); break;
-        case "torch": handleTorch(); break;
-        case "refuel": handleRefuel(parts.length > 1 ? parts[1] : ""); break;
-        case "tick": handleTick(); break;
-        case "checkpoint": handleCheckpoint(parts); break;
-        case "checkpoints": handleCheckpoints(); break;
-        case "save": handleSave(parts.length > 1 ? parts[1] : ""); break;
-        case "load": handleLoad(parts.length > 1 ? parts[1] : ""); break;
-        default: System.out.println("Unknown command. Type 'help'."); break;
+    private void handle(String line) {
+        if (line == null) {
+            return;
+        }
+        line = line.trim();
+        if (line.isEmpty()) {
+            return;
+        }
+        String[] parts = line.split("\\s+", 3);
+        String cmd = parts[0].toLowerCase();
+        switch (cmd) {
+            case "quit": running = false; 
+            break;
+            case "help": printHelp(); 
+            break;
+            case "status": printStatus(); 
+            break;
+            case "look": printVisible(); 
+            break;
+            case "move": handleMove(parts.length > 1 ? parts[1] : ""); 
+            break;
+            case "torch": handleTorch(); 
+            break;
+            case "refuel": handleRefuel(parts.length > 1 ? parts[1] : "");
+            break;
+            case "tick": handleTick(); 
+            break;
+            case "checkpoint": handleCheckpoint(parts); 
+            break;
+            case "checkpoints": handleCheckpoints(); 
+            break;
+            case "save": handleSave(parts.length > 1 ? parts[1] : ""); 
+            break;
+            case "load": handleLoad(parts.length > 1 ? parts[1] : ""); 
+            break;
+            default: System.out.println("Unknown command. Type 'help'."); 
+            break;
         }
     }
 
@@ -93,7 +108,7 @@ private void handle(String line) {
         Point here = cave.getPlayer().getPos();
         boolean ok = cave.placeTorch(here);
         System.out.println(ok ? "Placed torch."
-            : "Could not place torch (need torch item and FLOOR tile).");
+                : "Could not place torch (need torch item and FLOOR tile).");
     }
 
     private void handleRefuel(String amtText) {
@@ -114,14 +129,14 @@ private void handle(String line) {
     private void handleCheckpoint(String[] parts) {
         // supports "checkpoint add <name>"
         if (parts.length >= 2 && parts[1].equalsIgnoreCase("add")) {
-        String name = (parts.length == 3) ? parts[2].trim() : "";
-        if (name.isBlank()) {
-            System.out.println("Use: checkpoint add <name>");
-            return;
-        }
-        boolean ok = cave.addCheckpoint(name);
-        System.out.println(ok ? "Checkpoint added."
-                : "Checkpoint failed (need visited tile and unique name).");
+            String name = (parts.length == 3) ? parts[2].trim() : "";
+            if (name.isBlank()) {
+                System.out.println("Use: checkpoint add <name>");
+                return;
+            }
+            boolean ok = cave.addCheckpoint(name);
+            System.out.println(ok ? "Checkpoint added."
+                    : "Checkpoint failed (need visited tile and unique name).");
         } else {
             System.out.println("Use: checkpoint add <name>");
         }
@@ -129,7 +144,7 @@ private void handle(String line) {
 
     private void handleCheckpoints() {
         cave.listCheckpoints().forEach(c ->
-            System.out.printf("- %s @ (%d,%d)%n",
+                System.out.printf("- %s @ (%d,%d)%n",
                     c.getName(), c.getPosition().x, c.getPosition().y));
     }
 
@@ -216,7 +231,7 @@ private void handle(String line) {
                 +
                 "  look                            - show how many tiles are visible\n" 
                 +
-                "  move N|S|E|W (or NORTH|SOUTH|EAST|WEST)\n" 
+                "  move                            - N|S|E|W (or NORTH|SOUTH|EAST|WEST)\n" 
                 +
                 "  torch                           - place a torch at your current tile\n" 
                 +
@@ -237,10 +252,5 @@ private void handle(String line) {
                 "  quit                            - exit\n"
         );
     }
-
-
-
-
-
 }
 

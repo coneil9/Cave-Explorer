@@ -6,8 +6,11 @@ import java.awt.Point;
  * Exposes public static methods that forward to package-private
  * "raw" mutators inside Cave.
  */
+
 public final class CaveLoadSupport {
-    private CaveLoadSupport() { }
+
+    private CaveLoadSupport() { 
+    }
 
     public static void addTorchRaw(Cave cave, LightSource torch) {
         cave.addTorchRaw(torch);
