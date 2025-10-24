@@ -64,7 +64,7 @@ public final class Inventory implements Writable {
         return torchCount;
     }
 
-    /** EFFECTS: returns JSON: { fuel, torches } */
+    // EFFECTS: returns JSON: { fuel, torches } //
     @Override
     public JSONObject toJson() {
         JSONObject o = new JSONObject();

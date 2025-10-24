@@ -73,7 +73,7 @@ public class Player implements Writable {
         return lantern;
     }
 
-    /** EFFECTS: returns JSON: { pos:{x,y}, lantern:{max,intensity,decay,lit} } */
+    // EFFECTS: returns JSON: { pos:{x,y}, lantern:{max,intensity,decay,lit} } //
     @Override
     public JSONObject toJson() {
         JSONObject o = new JSONObject();
@@ -87,7 +87,7 @@ public class Player implements Writable {
         return o;
     }
 
-    /** EFFECTS: helper to encode a Point */
+    // EFFECTS: helper to encode a Point //
     private static JSONObject pointToJson(Point p) {
         JSONObject j = new JSONObject();
         j.put("x", p.x);

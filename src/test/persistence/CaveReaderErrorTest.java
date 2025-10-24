@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test;
 class CaveReaderErrorTest {
 
     @Test
-    void read_nonexistentFile_throwsIOException() {
+    void readNonExistentFileThrowsIOException() {
         CaveReader r = new CaveReader("./data/this_file_does_not_exist.json");
         assertThrows(java.io.IOException.class, r::read);
     }

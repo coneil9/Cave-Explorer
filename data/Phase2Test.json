@@ -1,0 +1,112 @@
+{
+  "tiles": [
+    "WWWWWWWWWWW",
+    "WFFFFFFFFFW",
+    "WFWWFFFWFFW",
+    "WFFFFWFFFFW",
+    "WFFFFFFFWFW",
+    "WFFFFFFFFFW",
+    "WWWWWWWWWWW"
+  ],
+  "discovered": [
+    {
+      "x": 2,
+      "y": 2
+    },
+    {
+      "x": 2,
+      "y": 4
+    },
+    {
+      "x": 7,
+      "y": 5
+    },
+    {
+      "x": 3,
+      "y": 5
+    },
+    {
+      "x": 6,
+      "y": 5
+    },
+    {
+      "x": 2,
+      "y": 3
+    },
+    {
+      "x": 5,
+      "y": 5
+    },
+    {
+      "x": 2,
+      "y": 5
+    },
+    {
+      "x": 4,
+      "y": 5
+    },
+    {
+      "x": 8,
+      "y": 5
+    }
+  ],
+  "width": 11,
+  "checkpoints": [
+    {
+      "pos": {
+        "x": 4,
+        "y": 5
+      },
+      "name": "simon",
+      "tick": 0
+    },
+    {
+      "pos": {
+        "x": 8,
+        "y": 5
+      },
+      "name": "dungeon",
+      "tick": 5
+    }
+  ],
+  "time": 5,
+  "torches": [
+    {
+      "intensity": 55,
+      "pos": {
+        "x": 4,
+        "y": 5
+      },
+      "max": 60,
+      "lit": true,
+      "decay": 1
+    },
+    {
+      "intensity": 55,
+      "pos": {
+        "x": 6,
+        "y": 5
+      },
+      "max": 60,
+      "lit": true,
+      "decay": 1
+    }
+  ],
+  "inventory": {
+    "fuel": 45,
+    "torches": 1
+  },
+  "height": 7,
+  "player": {
+    "pos": {
+      "x": 8,
+      "y": 5
+    },
+    "lantern": {
+      "intensity": 40,
+      "max": 80,
+      "lit": true,
+      "decay": 1
+    }
+  }
+}

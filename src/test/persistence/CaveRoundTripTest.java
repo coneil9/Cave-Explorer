@@ -11,11 +11,16 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class CaveRoundTripTest {
 
-    private TileKind floor() { return TileKind.FLOOR; }
-    private TileKind wall() { return TileKind.WALL; }
+    private TileKind floor() { 
+        return TileKind.FLOOR; 
+    }
+
+    private TileKind wall() {
+        return TileKind.WALL; 
+    }
 
     @Test
-    void writeThenRead_roundTrip_preservesKeyState() throws Exception {
+    void writeThenReadRoundTripPreservesKeyState() throws Exception {
         // --- Arrange: tiny 5x5 world with a floor center, walls border ---
         TileKind[][] tiles = new TileKind[][]{
                 {wall(), wall(), wall(), wall(), wall()},

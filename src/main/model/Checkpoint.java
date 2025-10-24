@@ -34,7 +34,7 @@ public final class Checkpoint implements Writable {
         return createdAtTick;
     }
 
-    /** EFFECTS: returns JSON: { name, pos:{x,y}, tick } */
+    // EFFECTS: returns JSON: { name, pos:{x,y}, tick } 
     @Override
     public JSONObject toJson() {
         JSONObject o = new JSONObject();
@@ -44,7 +44,7 @@ public final class Checkpoint implements Writable {
         return o;
     }
 
-    /** EFFECTS: helper to encode a Point */
+    // EFFECTS: helper to encode a Point 
     private static JSONObject pointToJson(Point p) {
         JSONObject j = new JSONObject();
         j.put("x", p.x);

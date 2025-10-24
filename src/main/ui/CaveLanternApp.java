@@ -94,6 +94,10 @@ public final class CaveLanternApp {
         }
     }
 
+    // REQUIRES: dirText != null
+    // MODIFIES: this
+    // EFFECTS: parses a direction; if invalid prints usage; otherwise tries to move the
+    //          player one tile and prints "Moved." or "Blocked."
     private void handleMove(String dirText) {
         Direction d = parseDirection(dirText);
         if (d == null) {
@@ -104,6 +108,8 @@ public final class CaveLanternApp {
         System.out.println(moved ? "Moved." : "Blocked.");
     }
 
+    // MODIFIES: cave (consumes a torch from inventory if available and adds a torch to the world)
+    // EFFECTS: attempts to place a torch at the player's current tile; prints result
     private void handleTorch() {
         Point here = cave.getPlayer().getPos();
         boolean ok = cave.placeTorch(here);
@@ -111,6 +117,10 @@ public final class CaveLanternApp {
                 : "Could not place torch (need torch item and FLOOR tile).");
     }
 
+    // REQUIRES: amtText != null
+    // MODIFIES: cave (player's inventory fuel may decrease; lantern intensity/lit may increase)
+    // EFFECTS: parses amount; on valid non-negative amount tries to refuel the lantern and prints result;
+    //          on invalid input prints usage
     private void handleRefuel(String amtText) {
         int amount = parseIntSafe(amtText);
         if (amount < 0) {
@@ -121,11 +131,16 @@ public final class CaveLanternApp {
         System.out.println(ok ? "Refueled." : "Refuel failed (not enough fuel?).");
     }
 
+    // MODIFIES: cave (advances time; ticks lantern and all torches)
+    // EFFECTS: advances the world by one tick and prints the new time
     private void handleTick() {
         cave.tickAll();
         System.out.println("Time advanced to " + cave.getTime() + ".");
     }
 
+    // REQUIRES: parts != null
+    // MODIFIES: cave (may add a checkpoint if rules are satisfied)
+    // EFFECTS: supports "checkpoint add <name>"; validates input and prints result or usage
     private void handleCheckpoint(String[] parts) {
         // supports "checkpoint add <name>"
         if (parts.length >= 2 && parts[1].equalsIgnoreCase("add")) {
@@ -142,12 +157,16 @@ public final class CaveLanternApp {
         }
     }
 
+    // EFFECTS: prints all checkpoints (name and position)
     private void handleCheckpoints() {
         cave.listCheckpoints().forEach(c ->
                 System.out.printf("- %s @ (%d,%d)%n",
                     c.getName(), c.getPosition().x, c.getPosition().y));
     }
 
+    // MODIFIES: filesystem (writes JSON file to ./data); does not modify model state
+    // EFFECTS: if name is non-blank, saves the current cave state to ./data/<name>.json and prints result;
+    //          otherwise prints usage; prints an error message if an exception occurs
     private void handleSave(String name) {
         if (name == null || name.isBlank()) {
             System.out.println("Use: save <name>");
@@ -162,6 +181,9 @@ public final class CaveLanternApp {
         }
     }
 
+    // MODIFIES: this (replaces the 'cave' field), filesystem (reads JSON file from ./data)
+    // EFFECTS: if name is non-blank, loads world from ./data/<name>.json into 'cave' and prints result;
+    //          otherwise prints usage; prints an error message if an exception occurs
     private void handleLoad(String name) {
         if (name == null || name.isBlank()) {
             System.out.println("Use: load <name>");

@@ -104,7 +104,7 @@ public final class LightSource implements Writable {
         return o;
     }
 
-    /** EFFECTS: helper to encode a Point (null-safe: returns null) */
+    // EFFECTS: helper to encode a Point (null-safe: returns null) //
     private static JSONObject pointToJson(Point p) {
         if (p == null) {
             return null;
