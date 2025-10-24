@@ -12,12 +12,12 @@ import java.nio.file.Path;
 public final class CaveWriter {
     private final String path;
 
-    /** REQUIRES: path starts with "./data/" */
+    // REQUIRES: path starts with "./data/" //
     public CaveWriter(String path) {
         this.path = path; 
     }
 
-    /** EFFECTS: returns the target path string */
+    // EFFECTS: returns the target path string //
     public String getPath() { 
         return path; 
     }

@@ -1,0 +1,53 @@
+{
+  "tiles": [
+    "WWWWWWWWWWW",
+    "WFFFFFFFFFW",
+    "WFWWFFFWFFW",
+    "WFFFFWFFFFW",
+    "WFFFFFFFWFW",
+    "WFFFFFFFFFW",
+    "WWWWWWWWWWW"
+  ],
+  "discovered": [
+    {
+      "x": 2,
+      "y": 2
+    },
+    {
+      "x": 2,
+      "y": 4
+    },
+    {
+      "x": 2,
+      "y": 3
+    }
+  ],
+  "width": 11,
+  "checkpoints": [{
+    "pos": {
+      "x": 2,
+      "y": 4
+    },
+    "name": "hello",
+    "tick": 0
+  }],
+  "time": 0,
+  "torches": [],
+  "inventory": {
+    "fuel": 50,
+    "torches": 3
+  },
+  "height": 7,
+  "player": {
+    "pos": {
+      "x": 2,
+      "y": 4
+    },
+    "lantern": {
+      "intensity": 40,
+      "max": 80,
+      "lit": true,
+      "decay": 1
+    }
+  }
+}

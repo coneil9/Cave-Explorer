@@ -151,7 +151,7 @@ public final class Cave implements Writable {
         return new ArrayList<>(torches);
     }   
 
-    /** EFFECTS: returns a JSON object for the entire cave state */
+    // EFFECTS: returns a JSON object for the entire cave state 
     @Override
     public JSONObject toJson() {
         JSONObject root = new JSONObject();
@@ -167,7 +167,7 @@ public final class Cave implements Writable {
         return root;
     }
 
-    /** EFFECTS: encodes tiles as array of strings with 'W'/'F' */
+    // EFFECTS: encodes tiles as array of strings with 'W'/'F' 
     private JSONArray tilesToJson() {
         JSONArray arr = new JSONArray();
         for (int y = 0; y < height; y++) {
@@ -180,7 +180,7 @@ public final class Cave implements Writable {
         return arr;
     }
 
-    /** EFFECTS: encodes torches (non-lantern light sources) */
+    /// EFFECTS: encodes torches (non-lantern light sources) 
     private JSONArray torchesToJson() {
         JSONArray arr = new JSONArray();
         for (LightSource t : torches) {
@@ -189,7 +189,7 @@ public final class Cave implements Writable {
         return arr;
     }
 
-    /** EFFECTS: encodes checkpoints */
+    /// EFFECTS: encodes checkpoints 
     private JSONArray checkpointsToJson() {
         JSONArray arr = new JSONArray();
         for (Checkpoint c : checkpoints) {
@@ -198,7 +198,7 @@ public final class Cave implements Writable {
         return arr;
     }
 
-    /** EFFECTS: encodes discovered points as [{x,y},...] */
+    /// EFFECTS: encodes discovered points as [{x,y},...] 
     private JSONArray discoveredToJson() {
         JSONArray arr = new JSONArray();
         for (Point p : discovered) {
@@ -210,31 +210,31 @@ public final class Cave implements Writable {
         return arr;
     }
 
-    // ---------- RAW setters for persistence (package-private) ----------
-    /** REQUIRES: torch != null && !torch.isLantern()
-     *  MODIFIES: this
-     *  EFFECTS: adds a torch directly (no inventory consumption). For persistence only. */
+    //  RAW setters for persistence (package-private) 
+    // REQUIRES: torch != null && !torch.isLantern()
+    //  MODIFIES: this
+    //  EFFECTS: adds a torch directly (no inventory consumption). For persistence only. 
     void addTorchRaw(LightSource torch) {
         torches.add(torch);
     }
 
-    /** REQUIRES: cp != null
-     *  MODIFIES: this
-     *  EFFECTS: adds a checkpoint directly (bypasses uniqueness & discovered checks). For persistence only. */
+    // REQUIRES: cp != null
+    //  MODIFIES: this
+    //  EFFECTS: adds a checkpoint directly (bypasses uniqueness & discovered checks). For persistence only. 
     void addCheckpointRaw(Checkpoint cp) {
         checkpoints.add(cp);
     }
 
-    /** REQUIRES: p != null
-     *  MODIFIES: this
-     *  EFFECTS: adds a discovered snapshot directly. For persistence only. */
+    // REQUIRES: p != null
+    //  MODIFIES: this
+    //  EFFECTS: adds a discovered snapshot directly. For persistence only. 
     void addDiscoveredRaw(Point p) {
         discovered.add(new Point(p));
     }
 
-    /** REQUIRES: t >= 0
-     *  MODIFIES: this
-     *  EFFECTS: sets world time directly. For persistence only. */
+    // REQUIRES: t >= 0
+    // MODIFIES: this
+    // EFFECTS: sets world time directly. For persistence only.
     void setTimeRaw(long t) {
         time = Math.max(0L, t);
     }

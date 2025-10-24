@@ -136,7 +136,7 @@ public final class CaveReader {
         CaveLoadSupport.setTimeRaw(cave, t);
     }
 
-    /// EFFECTS: helper to read a Point {x,y} //
+    // EFFECTS: helper to read a Point {x,y} //
     private static Point parsePoint(JSONObject p) {
         return new Point(p.getInt("x"), p.getInt("y"));
     }
