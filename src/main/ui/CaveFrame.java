@@ -1,0 +1,177 @@
+package ui;
+
+import model.*;
+import persistence.CaveReader;
+import persistence.CaveWriter;
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.io.File;
+
+import static java.awt.BorderLayout.*;
+
+// Main window that holds the map, the checkpoint list, and a menu for save/load.
+public final class CaveFrame extends JFrame {
+
+    private Cave cave;
+    private MapPanel mapPanel;
+    private CheckpointPanel checkpointPanel;
+
+    // EFFECTS: constructs the window, initializes a demo cave, builds UI
+    public CaveFrame() {
+        super("Cave Lantern – GUI");
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setSize(900, 600);
+        initCave();
+        buildMenu();
+        buildLayout();
+        setLocationRelativeTo(null);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: creates a tiny cave (same layout as console) with starter inventory
+    private void initCave() {
+        TileKind W = TileKind.WALL, F = TileKind.FLOOR;
+        TileKind[][] tiles = {
+            {W,W,W,W,W,W,W,W,W,W,W},
+            {W,F,F,F,F,F,F,F,F,F,W},
+            {W,F,W,W,F,F,F,W,F,F,W},
+            {W,F,F,F,F,W,F,F,F,F,W},
+            {W,F,F,F,F,F,F,F,W,F,W},
+            {W,F,F,F,F,F,F,F,F,F,W},
+            {W,W,W,W,W,W,W,W,W,W,W}
+        };
+        Inventory inv = new Inventory();
+        inv.addFuel(50);
+        inv.addTorch(3);
+        LightSource lantern = new LightSource(true, null, 80, 40, 1, true);
+        Player player = new Player(new java.awt.Point(2, 2), lantern, inv);
+        cave = new Cave(tiles, player);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: builds a simple menubar with File → Save, Load, Exit
+    private void buildMenu() {
+        JMenuBar bar = new JMenuBar();
+        JMenu file = new JMenu("File");
+        file.add(new JMenuItem(new AbstractAction("Save…") {
+            // REQUIRES: user selects a writable path
+            // MODIFIES: filesystem (writes JSON)
+            // EFFECTS: saves current cave state using CaveWriter; shows dialog on error
+            @Override public void actionPerformed(ActionEvent e) { doSave(); }
+        }));
+        file.add(new JMenuItem(new AbstractAction("Load…") {
+            // REQUIRES: user selects a readable JSON file
+            // MODIFIES: this (replaces cave)
+            // EFFECTS: loads cave using CaveReader and refreshes UI; shows dialog on error
+            @Override public void actionPerformed(ActionEvent e) { doLoad(); }
+        }));
+        file.addSeparator();
+        file.add(new JMenuItem(new AbstractAction("Exit") {
+            // EFFECTS: closes the application
+            @Override public void actionPerformed(ActionEvent e) { dispose(); }
+        }));
+        bar.add(file);
+        setJMenuBar(bar);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: creates map + checkpoints panels and lays them out
+    private void buildLayout() {
+        setLayout(new BorderLayout());
+        mapPanel = new MapPanel(cave, this::onMovedOrChanged);
+        checkpointPanel = new CheckpointPanel(cave,
+                this::onAddCheckpoint, this::onFilterCheckpoints, this::onShowAllCheckpoints);
+        add(mapPanel, CENTER);
+        add(checkpointPanel, EAST);
+        add(buildMoveButtons(), SOUTH);
+    }
+
+    // EFFECTS: returns a small panel with N/S/E/W move buttons
+    private JComponent buildMoveButtons() {
+        JPanel p = new JPanel(new FlowLayout());
+        p.add(moveBtn("N", Direction.NORTH));
+        p.add(moveBtn("S", Direction.SOUTH));
+        p.add(moveBtn("E", Direction.EAST));
+        p.add(moveBtn("W", Direction.WEST));
+        return p;
+    }
+
+    // EFFECTS: helper to build a move button that moves player and refreshes UI
+    private JButton moveBtn(String text, Direction d) {
+        JButton b = new JButton(text);
+        b.addActionListener(e -> {
+            if (cave.movePlayer(d)) onMovedOrChanged();
+            else JOptionPane.showMessageDialog(this, "Blocked.", "Move", JOptionPane.INFORMATION_MESSAGE);
+        });
+        return b;
+    }
+
+    // MODIFIES: this
+    // EFFECTS: refresh callbacks when world state changes (repaint + list refresh)
+    private void onMovedOrChanged() {
+        mapPanel.repaint();
+        checkpointPanel.refreshList();
+    }
+
+    // MODIFIES: cave
+    // EFFECTS: asks user for name; tries to add checkpoint; refreshes UI; shows message on result
+    private void onAddCheckpoint() {
+        String name = JOptionPane.showInputDialog(this, "Checkpoint name:");
+        if (name == null) return;
+        boolean ok = cave.addCheckpoint(name.trim());
+        JOptionPane.showMessageDialog(this, ok ? "Checkpoint added." :
+                "Failed: need visited tile and unique name.");
+        onMovedOrChanged();
+    }
+
+    // MODIFIES: checkpointPanel
+    // EFFECTS: prompts user for filter text; shows only matching checkpoints
+    private void onFilterCheckpoints() {
+        String txt = JOptionPane.showInputDialog(this, "Filter by name contains:");
+        if (txt == null) return;
+        checkpointPanel.applyFilter(txt.trim());
+    }
+
+    // MODIFIES: checkpointPanel
+    // EFFECTS: clears filter; shows all checkpoints
+    private void onShowAllCheckpoints() {
+        checkpointPanel.clearFilter();
+    }
+
+    // MODIFIES: filesystem
+    // EFFECTS: opens a file chooser rooted at ./data and writes JSON via CaveWriter
+    private void doSave() {
+        JFileChooser fc = new JFileChooser(new File("./data"));
+        if (fc.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
+            File f = fc.getSelectedFile();
+            String path = f.getPath().endsWith(".json") ? f.getPath() : f.getPath() + ".json";
+            try {
+                new CaveWriter(path).write(cave);
+                JOptionPane.showMessageDialog(this, "Saved to " + path);
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(this, "Save failed: " + ex.getMessage(),
+                        "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: opens a file chooser rooted at ./data, reads JSON, replaces cave, refreshes UI
+    private void doLoad() {
+        JFileChooser fc = new JFileChooser(new File("./data"));
+        if (fc.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
+            try {
+                cave = new CaveReader(fc.getSelectedFile().getPath()).read();
+                mapPanel.setCave(cave);
+                checkpointPanel.setCave(cave);
+                onMovedOrChanged();
+                JOptionPane.showMessageDialog(this, "Loaded.");
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(this, "Load failed: " + ex.getMessage(),
+                        "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    }
+}
