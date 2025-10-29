@@ -34,13 +34,13 @@ public final class CaveFrame extends JFrame {
     private void initCave() {
         TileKind W = TileKind.WALL, F = TileKind.FLOOR;
         TileKind[][] tiles = {
-            {W,W,W,W,W,W,W,W,W,W,W},
-            {W,F,F,F,F,F,F,F,F,F,W},
-            {W,F,W,W,F,F,F,W,F,F,W},
-            {W,F,F,F,F,W,F,F,F,F,W},
-            {W,F,F,F,F,F,F,F,W,F,W},
-            {W,F,F,F,F,F,F,F,F,F,W},
-            {W,W,W,W,W,W,W,W,W,W,W}
+            {W,W,W,W,W,W,W,W,W,W,W,W,W,W,W,W,W,W},
+            {W,F,F,F,F,F,F,F,F,F,W,W,F,W,F,F,F,W},
+            {W,F,W,W,F,F,F,W,F,F,W,F,F,W,F,W,F,W},
+            {W,F,F,F,F,W,F,F,F,F,W,F,F,F,F,W,F,W},
+            {W,F,F,F,F,F,F,F,W,F,W,W,F,W,F,F,F,W},
+            {W,F,F,F,F,F,F,F,F,F,W,F,F,F,F,F,F,W},
+            {W,W,W,W,W,W,W,W,W,W,W,W,W,W,W,W,W,W},
         };
         Inventory inv = new Inventory();
         inv.addFuel(50);
