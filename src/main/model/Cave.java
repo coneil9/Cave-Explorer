@@ -239,4 +239,20 @@ public final class Cave implements Writable {
         time = Math.max(0L, t);
     }
 
+    // EFFECTS: returns grid width
+    public int getWidth() {
+        return width;
+    }
+
+    // EFFECTS: returns grid height
+    public int getHeight() {
+        return height;
+    }
+
+    // REQUIRES: 0 <= x < width && 0 <= y < height
+    // EFFECTS: returns the TileKind at (x,y)
+    public TileKind tileAt(int x, int y) {
+        return tiles[y][x];
+    }
+
 }

@@ -17,7 +17,7 @@ public final class MapPanel extends JPanel {
     public MapPanel(Cave cave, Runnable onWorldChanged) {
         this.cave = cave;
         this.onWorldChanged = onWorldChanged;
-        setPreferredSize(new Dimension(560, 560));
+        setPreferredSize(new Dimension(840, 560));
         setBackground(Color.BLACK);
     }
 
@@ -31,7 +31,7 @@ public final class MapPanel extends JPanel {
         for (int y = 0; y < 7; y++) {
             for (int x = 0; x < 11; x++) {
                 boolean isWall = (cave.visibleNow().contains(new Point(x, y)) ?
-                                  caveTileIsWall(x, y) : caveTileIsWall(x, y));
+                    caveTileIsWall(x, y) : caveTileIsWall(x, y));
                 // Basic background by tile type
                 g.setColor(caveTileIsWall(x, y) ? Color.DARK_GRAY : Color.GRAY);
                 g.fillRect(x * cell, y * cell, cell - 1, cell - 1);

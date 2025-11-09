@@ -33,15 +33,22 @@ public final class CaveFrame extends JFrame {
     // EFFECTS: creates a tiny cave (same layout as console) with starter inventory
     private void initCave() {
         TileKind W = TileKind.WALL, F = TileKind.FLOOR;
-        TileKind[][] tiles = {
-            {W,W,W,W,W,W,W,W,W,W,W,W,W,W,W,W,W,W},
-            {W,F,F,F,F,F,F,F,F,F,W,W,F,W,F,F,F,W},
-            {W,F,W,W,F,F,F,W,F,F,W,F,F,W,F,W,F,W},
-            {W,F,F,F,F,W,F,F,F,F,W,F,F,F,F,W,F,W},
-            {W,F,F,F,F,F,F,F,W,F,W,W,F,W,F,F,F,W},
-            {W,F,F,F,F,F,F,F,F,F,W,F,F,F,F,F,F,W},
-            {W,W,W,W,W,W,W,W,W,W,W,W,W,W,W,W,W,W},
-        };
+        int height = 18;
+        int width = 30;
+        TileKind[][] tiles = new TileKind[height][width];
+        // outer walls;
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                boolean border = (x == 0 || y == 0 || x == width - 1 || y == height - 1);
+                tiles[y][x] = border ? W : F;
+            }
+        }
+        // a few inner walls
+        for (int x = 3; x < width - 3; x += 4) {
+            for (int y = 3; y < height - 3; y++) {
+                tiles[y][x] = (y % 5 == 0) ? W : tiles[y][x];
+            }
+        }
         Inventory inv = new Inventory();
         inv.addFuel(50);
         inv.addTorch(3);

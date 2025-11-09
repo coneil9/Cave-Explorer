@@ -52,8 +52,9 @@ public final class CaveLanternApp {
         cave = new Cave(tiles, player);
     }
 
+    @SuppressWarnings(value = { "" })
     // MODIFIES: this (may change cave state)
-// EFFECTS: routes a command to a small handler; keeps this method short for checkstyle
+    // EFFECTS: routes a command to a small handler; keeps this method short for checkstyle
     private void handle(String line) {
         if (line == null) {
             return;
@@ -244,6 +245,7 @@ public final class CaveLanternApp {
         }
     }
 
+    @SuppressWarnings(value = { "" })
     // EFFECTS: Prints brief help text. 
     private void printHelp() {
         System.out.println(
