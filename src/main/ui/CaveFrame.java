@@ -17,6 +17,7 @@ public final class CaveFrame extends JFrame {
     private Cave cave;
     private MapPanel mapPanel;
     private CheckpointPanel checkpointPanel;
+    private JLabel status;
 
     // EFFECTS: constructs the window, initializes a demo cave, builds UI
     public CaveFrame() {
@@ -90,9 +91,10 @@ public final class CaveFrame extends JFrame {
         mapPanel = new MapPanel(cave, this::onMovedOrChanged);
         checkpointPanel = new CheckpointPanel(cave,
                 this::onAddCheckpoint, this::onFilterCheckpoints, this::onShowAllCheckpoints);
-        add(mapPanel, CENTER);
-        add(checkpointPanel, EAST);
-        add(buildMoveButtons(), SOUTH);
+        add(buildStatusBar(), BorderLayout.NORTH);
+        add(mapPanel, BorderLayout.CENTER);
+        add(checkpointPanel, BorderLayout.EAST);
+        add(buildMoveButtons(), BorderLayout.SOUTH);
     }
 
     // EFFECTS: returns a small panel with N/S/E/W move buttons
@@ -115,6 +117,25 @@ public final class CaveFrame extends JFrame {
         return p;
     }
 
+    // EFFECTS: creates a simple status bar showing fuel, torches, time, and light
+    private JComponent buildStatusBar() {
+        status = new JLabel();
+        status.setBorder(BorderFactory.createEmptyBorder(4, 8, 4, 8));
+        updateStatus();
+        return status;
+    }
+
+    // EFFECTS: refreshes status label from current cave state
+    private void updateStatus() {
+        var p = cave.getPlayer();
+        int fuel = p.getInventory().getFuelUnits();
+        int torches = p.getInventory().getTorchCount();
+        long t = cave.getTime();
+        int light = p.getLantern().getIntensity();
+        status.setText(String.format("Fuel: %d      Torches: %d       Time: %d      Lantern: %d", 
+                fuel,torches, t, light));
+    }
+
     // EFFECTS: helper to build a move button that moves player and refreshes UI
     private JButton moveBtn(String text, Direction d) {
         JButton b = new JButton(text);
@@ -130,6 +151,7 @@ public final class CaveFrame extends JFrame {
     private void onMovedOrChanged() {
         mapPanel.repaint();
         checkpointPanel.refreshList();
+        updateStatus();
     }
 
     // MODIFIES: cave

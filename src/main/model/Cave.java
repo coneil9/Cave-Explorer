@@ -58,7 +58,7 @@ public final class Cave implements Writable {
         if (!player.getInventory().useTorch()) {
             return false;
         }
-        LightSource t = new LightSource(false, where, 60, 60, 1, true);
+        LightSource t = new LightSource(false, where, 40, 25, 1, true);
         torches.add(t);
         return true;
     }
