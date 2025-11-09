@@ -140,8 +140,12 @@ public final class CaveFrame extends JFrame {
     private JButton moveBtn(String text, Direction d) {
         JButton b = new JButton(text);
         b.addActionListener(e -> {
-            if (cave.movePlayer(d)) onMovedOrChanged();
-            else JOptionPane.showMessageDialog(this, "Blocked.", "Move", JOptionPane.INFORMATION_MESSAGE);
+            if (cave.movePlayer(d)) {
+                cave.tickAll();
+                onMovedOrChanged();
+            } else {
+                JOptionPane.showMessageDialog(this, "Blocked.", "Move", JOptionPane.INFORMATION_MESSAGE);
+            }
         });
         return b;
     }
