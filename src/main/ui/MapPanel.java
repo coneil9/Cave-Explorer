@@ -71,7 +71,7 @@ public final class MapPanel extends JPanel {
         int h = cave.getHeight();
         for (int y = 0; y < h; y++) {
             for (int x = 0; x < w; x++) {
-                TileKind tileKind =cave.tileAt(x, y);
+                TileKind tileKind = cave.tileAt(x, y);
                 g2.setColor(tileKind == TileKind.WALL ? WALL_COLOUR : FLOOR_COLOUR);
                 fillCell(g2, x, y, cell);
                 if (!visible.contains(new Point(x, y))) {

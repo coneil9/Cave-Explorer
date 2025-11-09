@@ -67,18 +67,24 @@ public final class CaveFrame extends JFrame {
             // REQUIRES: user selects a writable path
             // MODIFIES: filesystem (writes JSON)
             // EFFECTS: saves current cave state using CaveWriter; shows dialog on error
-            @Override public void actionPerformed(ActionEvent e) { doSave(); }
+            @Override public void actionPerformed(ActionEvent e) { 
+                doSave(); 
+            }
         }));
         file.add(new JMenuItem(new AbstractAction("Load…") {
             // REQUIRES: user selects a readable JSON file
             // MODIFIES: this (replaces cave)
             // EFFECTS: loads cave using CaveReader and refreshes UI; shows dialog on error
-            @Override public void actionPerformed(ActionEvent e) { doLoad(); }
+            @Override public void actionPerformed(ActionEvent e) { 
+                doLoad(); 
+            }
         }));
         file.addSeparator();
         file.add(new JMenuItem(new AbstractAction("Exit") {
             // EFFECTS: closes the application
-            @Override public void actionPerformed(ActionEvent e) { dispose(); }
+            @Override public void actionPerformed(ActionEvent e) { 
+                dispose(); 
+            }
         }));
         bar.add(file);
         setJMenuBar(bar);
@@ -109,11 +115,32 @@ public final class CaveFrame extends JFrame {
         torch.addActionListener(e -> {
             Point here = cave.getPlayer().getPos();
             boolean ok = cave.placeTorch(here);
-            JOptionPane.showMessageDialog(this, ok ? "Torch placed." :
-                "Failed (need a torch and a FLOOR tile.");
+            JOptionPane.showMessageDialog(this, ok ? "Torch placed." : "Failed (need a torch and a FLOOR tile.");
             onMovedOrChanged();
         });
         p.add(torch);
+
+        JButton refuel = new JButton("Refuel...");
+        refuel.addActionListener(e -> {
+            String s = JOptionPane.showInputDialog(this, "Amount to spend from fuel:");
+            if (s == null) {
+                return;
+            }
+            int amt;
+            try {
+                amt = Integer.parseInt(s.trim()); 
+            } catch (NumberFormatException ex) {
+                amt = -1; 
+            }
+            if (amt < 0) {
+                JOptionPane.showMessageDialog(this, "Enter a non-negative integer.");
+                return;
+            }
+            boolean ok = cave.getPlayer().refuelLantern(amt);
+            JOptionPane.showMessageDialog(this, ok ? "Lantern refueled." : "Not enough fuel.");
+            onMovedOrChanged();
+        });
+        p.add(refuel);
         return p;
     }
 
@@ -162,7 +189,9 @@ public final class CaveFrame extends JFrame {
     // EFFECTS: asks user for name; tries to add checkpoint; refreshes UI; shows message on result
     private void onAddCheckpoint() {
         String name = JOptionPane.showInputDialog(this, "Checkpoint name:");
-        if (name == null) return;
+        if (name == null) {
+            return;
+        }
         boolean ok = cave.addCheckpoint(name.trim());
         JOptionPane.showMessageDialog(this, ok ? "Checkpoint added." :
                 "Failed: need visited tile and unique name.");
@@ -173,7 +202,9 @@ public final class CaveFrame extends JFrame {
     // EFFECTS: prompts user for filter text; shows only matching checkpoints
     private void onFilterCheckpoints() {
         String txt = JOptionPane.showInputDialog(this, "Filter by name contains:");
-        if (txt == null) return;
+        if (txt == null) {
+            return;
+        }
         checkpointPanel.applyFilter(txt.trim());
     }
 
