@@ -102,6 +102,16 @@ public final class CaveFrame extends JFrame {
         p.add(moveBtn("S", Direction.SOUTH));
         p.add(moveBtn("E", Direction.EAST));
         p.add(moveBtn("W", Direction.WEST));
+
+        JButton torch = new JButton("Place Torch");
+        torch.addActionListener(e -> {
+            Point here = cave.getPlayer().getPos();
+            boolean ok = cave.placeTorch(here);
+            JOptionPane.showMessageDialog(this, ok ? "Torch placed." :
+                "Failed (need a torch and a FLOOR tile.");
+            onMovedOrChanged();
+        });
+        p.add(torch);
         return p;
     }
 
