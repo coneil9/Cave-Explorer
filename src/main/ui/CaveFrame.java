@@ -33,7 +33,8 @@ public final class CaveFrame extends JFrame {
     // MODIFIES: this
     // EFFECTS: creates a tiny cave (same layout as console) with starter inventory
     private void initCave() {
-        TileKind W = TileKind.WALL, F = TileKind.FLOOR;
+        TileKind W = TileKind.WALL;
+        TileKind F = TileKind.FLOOR;
         int height = 18;
         int width = 30;
         TileKind[][] tiles = new TileKind[height][width];

@@ -42,7 +42,9 @@ public final class CheckpointPanel extends JPanel {
         add.addActionListener(e -> onAdd.run());
         filter.addActionListener(e -> onFilter.run());
         showAll.addActionListener(e -> onShowAll.run());
-        p.add(add); p.add(filter); p.add(showAll);
+        p.add(add); 
+        p.add(filter); 
+        p.add(showAll);
         return p;
     }
 
