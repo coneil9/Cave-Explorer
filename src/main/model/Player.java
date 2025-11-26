@@ -4,6 +4,9 @@ import java.awt.Point;
 import persistence.Writable;
 import org.json.JSONObject;
 
+import model.EventLog;
+import model.Event;
+
 // The player: position, lantern on player, and inventory
 
 public class Player implements Writable {
@@ -56,6 +59,8 @@ public class Player implements Writable {
         }
         if (inv.useFuel(amount)) {
             lantern.relight(amount);
+            EventLog.getInstance().logEvent(new Event("Lantern refueled by " + amount
+            + " (intensity=" + lantern.getIntensity() + ")"));
             return true;
         }
         return false;
