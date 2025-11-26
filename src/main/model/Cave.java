@@ -6,6 +6,10 @@ import persistence.Writable;
 import java.awt.Point;
 import java.util.*;
 
+import model.EventLog;
+import model.Event;
+
+
 // The cave model, with the small grid, player, torches, checkpoints, discovered tiles, and time.
 
 public final class Cave implements Writable {
@@ -44,6 +48,8 @@ public final class Cave implements Writable {
         boolean moved = player.move(d, this);
         if (moved) {
             discovered.add(new Point(player.getPos()));
+            EventLog.getInstance().logEvent(new Event("Player moved " + d
+            + " to (" + player.getPos().x + "," + player.getPos().y + ")"));
         }
         return moved;
     }
@@ -60,6 +66,7 @@ public final class Cave implements Writable {
         }
         LightSource t = new LightSource(false, where, 40, 25, 1, true);
         torches.add(t);
+        EventLog.getInstance().logEvent(new Event("Torch placed at (" + where.x + "," + where.y + ")"));
         return true;
     }
       
@@ -69,8 +76,10 @@ public final class Cave implements Writable {
         player.getLantern().tick();
         for (LightSource t : torches) {
             t.tick();
+            
         }
         time++;
+        EventLog.getInstance().logEvent(new Event("World tick: time=" + time));
     }
     
     
@@ -105,6 +114,8 @@ public final class Cave implements Writable {
             }
         }
         checkpoints.add(new Checkpoint(name, here, time));
+        EventLog.getInstance().logEvent(new Event("Checkpoint added: \"" + name
+        + "\" at (" + here.x + "," + here.y + ") @t=" + time + ")"));
         return true;
     }
     
