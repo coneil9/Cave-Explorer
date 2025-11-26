@@ -1,15 +1,36 @@
 package ui;
 
-import model.*;
+import model.Cave;
+import model.Direction;
+import model.Event;
+import model.EventLog;
+import model.Inventory;
+import model.LightSource;
+import model.Player;
+import model.TileKind;
 import persistence.CaveReader;
 import persistence.CaveWriter;
 
-import javax.swing.*;
-import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.io.File;
+import javax.swing.AbstractAction;
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JMenu;
+import javax.swing.JMenuBar;
+import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
+import javax.swing.JComponent;
+import javax.swing.JFileChooser;
+import javax.swing.JPanel;
 
-import static java.awt.BorderLayout.*;
+import java.awt.event.ActionEvent;
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
+import java.awt.Point;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import java.io.File;
 
 // Main window that holds the map, the checkpoint list, and a menu for save/load.
 public final class CaveFrame extends JFrame {
@@ -28,6 +49,12 @@ public final class CaveFrame extends JFrame {
         buildMenu();
         buildLayout();
         setLocationRelativeTo(null);
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                printEventLogToConsole();
+            }
+        });
     }
 
     // MODIFIES: this
@@ -213,6 +240,15 @@ public final class CaveFrame extends JFrame {
     // EFFECTS: clears filter; shows all checkpoints
     private void onShowAllCheckpoints() {
         checkpointPanel.clearFilter();
+    }
+
+    // EFFECTS: prints all model events to the console (called on window closing).
+    private void printEventLogToConsole() {
+        System.out.println("=== Event Log (this session) ===");
+        for (Event ev : EventLog.getInstance()) {
+            System.out.println(ev.toString());
+        }
+        System.out.println("=== End Event Log ===");
     }
 
     // MODIFIES: filesystem
