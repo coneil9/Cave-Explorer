@@ -21,3 +21,31 @@ Because I have always wanted to build a game that’s feasible for a beginner bu
 - As a user, I want to advance time by one tick to see lights decay.
 - As a user, I want to be able to save the entire cave state (map, player, lantern, inventory, visible tiles, checkpoints) to a JSON File when I choose to so I dont lose progress.
 - As a user, I want to be able to load a saved state from a JSON File and resume exactly where I left off. 
+
+
+## Phase 4: Task 2
+
+Sample Event Log:
+
+Wed Nov 26 14:03:21 PST 2025
+    Player moved EAST to (3,2)
+Wed Nov 26 14:03:21 PST 2025
+    World tick: time=1
+Wed Nov 26 14:03:25 PST 2025
+    Torch placed at (4,2)
+Wed Nov 26 14:03:26 PST 2025
+    Player moved EAST to (4,2)
+Wed Nov 26 14:03:26 PST 2025
+    World tick: time=2
+Wed Nov 26 14:03:27 PST 2025
+    Player moved EAST to (5,2)
+Wed Nov 26 14:03:27 PST 2025
+    World tick: time=3
+Wed Nov 26 14:03:30 PST 2025
+    Checkpoint added: "Alpha" at (5,2) @t=3
+Wed Nov 26 14:03:35 PST 2025
+    Lantern refueled by 10 (intensity=50)
+Wed Nov 26 14:03:40 PST 2025
+    Player moved South to (5,3)
+Wed Nov 26 14:03:41 PST 2025
+    World tick: time=4
