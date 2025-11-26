@@ -49,3 +49,13 @@ Wed Nov 26 14:03:40 PST 2025
     Player moved South to (5,3)
 Wed Nov 26 14:03:41 PST 2025
     World tick: time=4
+
+
+## Phase 4: Task 3
+
+See UML_Design_Diagram.pdf at the project root.
+
+**Reflection / Possible Refactoring:**
+- I would extract a small interface, something around the lines of `ICaveView` (getWidth, getHeight, tileAt, visibleNow, getTorches, listCheckpoints), and make `MapPanel` depend on that interface rather than the concrete `Cave`. This reduces coupling between UI and model, and would make testing of UI logic easier.
+- I would move JSON encoding out of model classes into small, dedicated “adapter” classes in persistence (e.x: `CaveJsonAdapter`). This improves single-responsibility (model knows behavior; persistence knows representation). It slightly increases the overall amount of code but allows me to have clearer separation and easier format changes.
+- I would encapsulate discovered tiles and visibility calculation into a `Visibility` helper to simplify `Cave` and keep methods shorter as features grow.

@@ -60,7 +60,7 @@ public class Player implements Writable {
         if (inv.useFuel(amount)) {
             lantern.relight(amount);
             EventLog.getInstance().logEvent(new Event("Lantern refueled by " + amount
-            + " (intensity=" + lantern.getIntensity() + ")"));
+                    + " (intensity=" + lantern.getIntensity() + ")"));
             return true;
         }
         return false;

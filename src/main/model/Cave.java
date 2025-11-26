@@ -49,7 +49,7 @@ public final class Cave implements Writable {
         if (moved) {
             discovered.add(new Point(player.getPos()));
             EventLog.getInstance().logEvent(new Event("Player moved " + d
-            + " to (" + player.getPos().x + "," + player.getPos().y + ")"));
+                    + " to (" + player.getPos().x + "," + player.getPos().y + ")"));
         }
         return moved;
     }
@@ -115,7 +115,7 @@ public final class Cave implements Writable {
         }
         checkpoints.add(new Checkpoint(name, here, time));
         EventLog.getInstance().logEvent(new Event("Checkpoint added: \"" + name
-        + "\" at (" + here.x + "," + here.y + ") @t=" + time + ")"));
+                + "\" at (" + here.x + "," + here.y + ") @t=" + time + ")"));
         return true;
     }
     

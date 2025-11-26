@@ -6,7 +6,7 @@ import java.util.Iterator;
 
 // A log of events. Uses Singleton so all model code logs to the same place.
 
- public class EventLog implements Iterable<Event> {
+public class EventLog implements Iterable<Event> {
     private static EventLog theLog;
     private final Collection<Event> events;
 
